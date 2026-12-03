@@ -79,7 +79,7 @@ export default function Hero() {
         </h1>
         <p className="lede">
           I build web and iOS apps for English teachers and learners, and for the
-          things I love, designed and built with AI agents.
+          things I love.
         </p>
         <p className="hero-hint">8 apps, each from a real classroom or everyday question. Tap one to use it on the phone.</p>
         <AppList onPick={openApp} active={active} />
