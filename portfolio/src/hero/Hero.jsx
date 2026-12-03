@@ -87,7 +87,7 @@ const details = {
   'book-collector': { project: 'Book Collect', role: PRODUCT_OWNER },
   clipway: { project: 'Clipway', role: PRODUCT_OWNER },
   'make-time': { project: 'Make Time', role: 'I wrote the original iOS app myself in SwiftUI in 2024. In 2026 I rebuilt it as a cross-platform app as product owner: I made the design decisions, tested each build and approved releases, and AI agents (Claude) wrote the code.' },
-  bible: { project: 'Daily Bible Quote', role: PRODUCT_OWNER }
+  bible: { project: 'Daily Bible Quote', role: 'Product owner. I defined the idea, made the design decisions, tested each build and approved releases. AI coding tools wrote the code: Windsurf for the first version in 2025, Claude for the 2026 updates.' }
 }
 const findProject = title => [...allProjects, ...earlierProjects].find(p => p.title === title)
 const questionOf = id => groups.flatMap(g => g.ideas).find(i => i.app === id)?.q
