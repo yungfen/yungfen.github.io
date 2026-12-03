@@ -198,7 +198,7 @@ function grp(){var g=document.createElement('div');g.className='grp';bar.appendC
 function sep(){var s=document.createElement('div');s.className='sep';bar.appendChild(s);}
 function btn(g,icon,tip,fn){var b=document.createElement('button');b.className='b';b.dataset.k=tip;b.innerHTML=(icon.indexOf('<')<0?svg(icon):icon)+'<span class="tip">'+tip+'</span>';
  b.onclick=function(ev){ev.stopPropagation();fn(b);};g.appendChild(b);return b;}
-var g0=grp();var grip=document.createElement('div');grip.className='b grip';grip.innerHTML=svg('grip');g0.appendChild(grip);
+var g0=grp();var grip=document.createElement('div');grip.className='b grip';grip.innerHTML=svg('grip')+'<span class="tip">拖曳移動，可吸附到畫面上下左右</span>';g0.appendChild(grip);
 var tools={},g1=grp(),shape='arrow',shapeMenu;
 [['pen','畫筆 (P)'],['hl','螢光筆 (H)'],['rect','方框 (R)'],['arrow','箭頭 (A)'],['text','文字 (T)'],['eraser','橡皮擦 (E)']].forEach(function(t){
  if(t[0]==='arrow'){var wrap=document.createElement('div');wrap.className='dd';wrap.dataset.k=t[1];g1.appendChild(wrap);
