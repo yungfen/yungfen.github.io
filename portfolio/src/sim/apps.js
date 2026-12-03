@@ -2,6 +2,7 @@
 // video: optional real screen recording (e.g. '/sim/video/clipway.mp4'); it plays when the app opens.
 // poster: still frame shown while the video loads; videoFit: 'contain' letterboxes a landscape recording.
 // iconImg: the app's real icon (public/sim/icons/); falls back to the emoji icon.
+// year: when the app was built; shown after its name on the homepage.
 // live: 'Try it live' runs the real site inside the phone (liveWidth: layout width for desktop-only sites).
 // kind: 'web' opens the live site, 'ios' is in TestFlight, 'appinventor' can be downloaded (Android .apk / App Inventor link).
 export const apps = [
@@ -32,6 +33,7 @@ export const apps = [
     icon: '🚌',
     bg: 'linear-gradient(145deg, #5b6ee1, #3f51b5)',
     kind: 'appinventor',
+    year: '2024',
     // Paste the MIT App Inventor link (gallery page or .apk download) here.
     downloadUrl: '',
     tagline: '英語輕鬆學 · MIT App Inventor'
@@ -92,6 +94,7 @@ export const apps = [
     video: '/sim/video/festivals.mp4',
     live: true,
     liveWidth: 560,
+    year: '2023',
     poster: '/sim/video/festivals.jpg',
     videoFit: 'contain',
     tagline: 'Learn English through Western festivals'

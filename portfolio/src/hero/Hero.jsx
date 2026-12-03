@@ -61,7 +61,7 @@ function AppList({ onPick, active }) {
                 <span className="applist-text">
                   <span className="applist-head">
                     <strong>{a.name}</strong>
-                    <span className={`applist-kind kind-${a.kind}`}>{kindLabel[a.kind]}</span>
+                    <span className={`applist-kind kind-${a.kind}`}>{kindLabel[a.kind]}{a.year ? ` · ${a.year}` : ''}</span>
                   </span>
                   <span>{q}</span>
                 </span>

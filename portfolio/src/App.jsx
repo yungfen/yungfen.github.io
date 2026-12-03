@@ -244,7 +244,7 @@ function ProjectCard({ project }) {
       </div>
       <div className="card-body">
         <div className="card-top">
-          <span className="card-index">{project.subtitle}</span>
+          <span className="card-index">{project.subtitle}{project.year ? ` · ${project.year}` : ''}</span>
           <span className="card-arrow">↗</span>
         </div>
         <h3>{project.title}</h3>
@@ -302,7 +302,7 @@ function SideCard({ project }) {
       )}
       <div className="card-body">
         <div className="card-top">
-          <span className="card-index">{project.subtitle}</span>
+          <span className="card-index">{project.subtitle}{project.year ? ` · ${project.year}` : ''}</span>
           <span className="card-badge">{project.status ?? 'In progress'}</span>
         </div>
         <h3>{project.title}</h3>
