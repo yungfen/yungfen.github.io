@@ -2,7 +2,6 @@ import { lazy, Suspense, useRef, useState } from 'react'
 import Simulator from '../sim/Simulator.jsx'
 import { appById, iconStyle, iconGlyph } from '../sim/apps.js'
 import { allProjects, earlierProjects } from '../projects.js'
-import { confirmLeave } from '../confirmLeave.js'
 import './Hero.css'
 
 const PhoneScene = lazy(() => import('./PhoneScene.jsx'))
@@ -131,9 +130,6 @@ function AppDetail({ id, onBack }) {
           </>
         )}
       </dl>
-      {a.url && (
-        <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={confirmLeave} className="appdetail-link">Open the full site ↗</a>
-      )}
     </div>
   )
 }

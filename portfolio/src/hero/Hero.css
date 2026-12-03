@@ -1,6 +1,6 @@
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
   gap: 1rem;
   padding: clamp(1rem, 3vw, 2rem) 0 clamp(2rem, 4vw, 3rem);
@@ -138,6 +138,8 @@
 .appdetail-facts dt { font-family: 'SF Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-top: 0.2rem; }
 .appdetail-facts dd { margin: 0; line-height: 1.5; }
 .appdetail-facts ul { margin: 0; padding-left: 1.1rem; }
-.appdetail-link { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 999px; background: var(--text); color: #fff; font-size: 0.9rem; text-decoration: none; }
 @media (max-width: 700px) { .appdetail-facts { grid-template-columns: 1fr; gap: 0.2rem 0; } .appdetail-facts dd { margin-bottom: 0.7rem; } }
 @media (prefers-reduced-motion: reduce) { .appdetail { animation: none; } }
+
+.appdetail-facts .tech-row { flex-wrap: wrap; }
+.appdetail-facts dd { max-width: none; }
