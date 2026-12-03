@@ -60,7 +60,7 @@ const sideProjects = [
     status: 'TestFlight beta'
   },
   {
-    title: 'Book Collector',
+    title: 'Book Collect',
     subtitle: 'Reading log with an AI librarian',
     icon: '📚',
     gallery: [
@@ -102,7 +102,7 @@ const allProjects = [...projects, ...sideProjects]
 const pick = titles => titles.map(t => allProjects.find(p => p.title === t))
 
 const learnerProjects = pick(['English Town', 'Tutoring Toolkit'])
-const hobbyProjects = pick(['Book Collector', 'Clipway'])
+const hobbyProjects = pick(['Book Collect', 'Clipway'])
 const moreProjects = pick(['Make Time', 'Daily Bible Quote'])
 
 const earlierProjects = [

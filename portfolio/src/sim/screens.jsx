@@ -306,7 +306,7 @@ export function Transport({ app, now, toast }) {
   )
 }
 
-/* ---------- Screenshot apps (Book Collector, Clipway) ---------- */
+/* ---------- Screenshot apps (Book Collect, Clipway) ---------- */
 
 function Gallery({ app, toast, shots }) {
   const [i, setI] = useState(0)
