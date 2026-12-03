@@ -324,7 +324,7 @@ sep();
 var g3=grp();
 var ub=btn(g3,'undo','返回 (⌘Z)',undo);
 var rb=btn(g3,'redo','下一步 (⌘⇧Z)',redo);
-var cb=btn(g3,'trash','全部清除',function(){if(!items.length)return;snap();items=[];changed();toast('已清除，按返回可以復原');});g1.insertBefore(cb,tools.eraser.nextSibling);
+var cb=btn(g3,'trash','全部清除',function(){if(!items.length)return;snap();items=[];changed();toast('已清除，按返回可以復原');});
 sep();
 var g4=grp();
 var sendWrap=document.createElement('div');sendWrap.className='dd';sendWrap.dataset.k='send';g4.appendChild(sendWrap);
