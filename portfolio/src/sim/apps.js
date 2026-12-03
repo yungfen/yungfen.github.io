@@ -1,6 +1,7 @@
 // Apps shown on the simulated iPhone on the homepage.
 // video: optional real screen recording (e.g. '/sim/video/clipway.mp4'); it plays when the app opens.
 // poster: still frame shown while the video loads; videoFit: 'contain' letterboxes a landscape recording.
+// iconImg: the app's real icon (public/sim/icons/); falls back to the emoji icon.
 // live: 'Try it live' runs the real site inside the phone (liveWidth: layout width for desktop-only sites).
 // kind: 'web' opens the live site, 'ios' is in TestFlight, 'appinventor' can be downloaded (Android .apk / App Inventor link).
 export const apps = [
@@ -8,6 +9,7 @@ export const apps = [
     id: 'english-town',
     name: 'English Town',
     icon: '🏘️',
+    iconImg: '/sim/icons/english-town.png',
     bg: 'linear-gradient(145deg, #c4a7e7, #6d5bd0)',
     kind: 'web',
     url: 'https://english-town.yungfen.workers.dev/',
@@ -68,6 +70,7 @@ export const apps = [
     id: 'bible',
     name: 'Daily Verse',
     icon: '✨',
+    iconImg: '/sim/icons/bible.svg',
     bg: 'linear-gradient(145deg, #f6c177, #b9832f)',
     kind: 'web',
     url: 'https://daily-bible-quote-widget.netlify.app/',
@@ -103,3 +106,7 @@ export const apps = [
 
 export const dock = ['english-town', 'transport', 'book-collector', 'store']
 export const appById = Object.fromEntries(apps.map(a => [a.id, a]))
+
+// The app's icon: its real icon image when we have one, otherwise the emoji tile.
+export const iconStyle = app => (app.iconImg ? { background: `#fff url(${app.iconImg}) center / cover no-repeat` } : { background: app.bg })
+export const iconGlyph = app => (app.iconImg ? null : app.icon)

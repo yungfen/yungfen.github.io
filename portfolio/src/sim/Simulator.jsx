@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { apps, appById, dock } from './apps.js'
+import { apps, appById, dock, iconStyle, iconGlyph } from './apps.js'
 import { screens } from './registry.js'
 import StatusBar from './StatusBar.jsx'
 import { hhmm } from './time.js'
@@ -37,7 +37,7 @@ function LockScreen({ now, onUnlock }) {
 function AppIcon({ app, onOpen, label = true }) {
   return (
     <button type="button" className="ios-app" onClick={e => onOpen(app.id, e)} aria-label={`Open ${app.name}`}>
-      <span className="ios-icon" style={{ background: app.bg }}>{app.icon}</span>
+      <span className="ios-icon" style={iconStyle(app)}>{iconGlyph(app)}</span>
       {label && <span className="ios-app-name">{app.name}</span>}
     </button>
   )
@@ -109,9 +109,10 @@ function ScreenLive({ app }) {
   )
 }
 
-export default function Simulator({ request }) {
+export default function Simulator({ request, start = 'lock', tour = null, onView }) {
   const now = useClock()
-  const [view, setView] = useState('lock')
+  const [view, setView] = useState(start)
+  const [touring, setTouring] = useState(!!tour)
   const [origin, setOrigin] = useState('50% 50%')
   const [toast, setToast] = useState(null)
   const [mode, setMode] = useState('video')
@@ -134,11 +135,21 @@ export default function Simulator({ request }) {
   }
   const goHome = () => setView('home')
 
+  // auto tour: step through the recordings until the visitor touches the phone
+  useEffect(() => {
+    if (!touring || !tour) return
+    const id = setInterval(() => setView(v => tour[(tour.indexOf(v) + 1) % tour.length]), 7000)
+    return () => clearInterval(id)
+  }, [touring, tour])
+
+  useEffect(() => { onView?.(view) }, [view, onView])
+
   // an idea bubble outside the phone asks for an app
   useEffect(() => {
     if (!request) return
     setOrigin('50% 50%')
     setMode('video')
+    setTouring(false)
     setView(request.id)
   }, [request])
 
@@ -146,7 +157,7 @@ export default function Simulator({ request }) {
   const Screen = app && screens[app.id]
 
   return (
-    <div className="ios-device" onKeyDown={e => e.key === 'Escape' && view !== 'lock' && goHome()}>
+    <div className="ios-device" onPointerDown={() => setTouring(false)} onKeyDown={e => e.key === 'Escape' && view !== 'lock' && goHome()}>
       {view === 'lock' && <LockScreen now={now} onUnlock={goHome} />}
       {view !== 'lock' && <HomeScreen now={now} onOpen={open} />}
       {app && (

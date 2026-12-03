@@ -599,3 +599,7 @@ footer {
 .accent-iris .card-points li::before { background: var(--iris); }
 .accent-foam .card-points li::before { background: var(--foam); }
 .accent-gold .card-points li::before { background: var(--gold); }
+
+.hidden-field {
+  display: none;
+}

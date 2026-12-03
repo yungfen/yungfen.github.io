@@ -365,16 +365,41 @@ function EarlierCard({ project }) {
   )
 }
 
-function Contact() {
-  const [sent, setSent] = useState(false)
+// Web3Forms access key (public by design; it only lets this form email Tiffany).
+// Until it is filled in, Send falls back to opening the visitor's mail app.
+const WEB3FORMS_KEY = ''
+const CONTACT_EMAIL = 'tiff2021any@gmail.com'
 
-  const handleSubmit = e => {
+function Contact() {
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+
+  const handleSubmit = async e => {
     e.preventDefault()
-    const data = new FormData(e.target)
-    const subject = encodeURIComponent(`Portfolio message from ${data.get('name')}`)
-    const body = encodeURIComponent(`${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`)
-    window.location.href = `mailto:tiff2021any@gmail.com?subject=${subject}&body=${body}`
-    setSent(true)
+    const form = e.target
+    const data = new FormData(form)
+    const subject = `Portfolio message from ${data.get('name')}`
+    if (!WEB3FORMS_KEY) {
+      const body = encodeURIComponent(`${data.get('message')}\n\n— ${data.get('name')} (${data.get('email')})`)
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${body}`
+      return
+    }
+    data.append('access_key', WEB3FORMS_KEY)
+    data.append('subject', subject)
+    data.append('from_name', 'Portfolio contact form')
+    setStatus('sending')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data
+      })
+      const json = await res.json()
+      if (!json.success) throw new Error(json.message)
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -394,8 +419,14 @@ function Contact() {
           <label htmlFor="message">Message</label>
           <textarea id="message" name="message" rows="5" required />
         </div>
-        <button type="submit" className="send-btn">Send</button>
-        {sent && <p className="sent-note">Your email client should open — thanks for reaching out!</p>}
+        <input type="checkbox" name="botcheck" className="hidden-field" tabIndex="-1" autoComplete="off" />
+        <button type="submit" className="send-btn" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send'}
+        </button>
+        {status === 'sent' && <p className="sent-note">Thanks! Your message was sent. I'll get back to you soon.</p>}
+        {status === 'error' && (
+          <p className="sent-note">Sorry, that didn't go through. Please email me at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        )}
       </form>
     </section>
   )

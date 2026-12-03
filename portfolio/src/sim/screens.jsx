@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { apps } from './apps.js'
+import { apps, iconStyle, iconGlyph } from './apps.js'
 import { confirmLeave } from '../confirmLeave.js'
 import StatusBar from './StatusBar.jsx'
 
@@ -496,7 +496,7 @@ export function Store({ now, toast, open }) {
         {list.map(a => (
           <div key={a.id} className="store-row">
             <button type="button" className="store-app" onClick={e => open(a.id, e)}>
-              <span className="ios-icon sm" style={{ background: a.bg }}>{a.icon}</span>
+              <span className="ios-icon sm" style={iconStyle(a)}>{iconGlyph(a)}</span>
               <span className="row-text"><strong>{a.name}</strong><span>{a.tagline}</span></span>
             </button>
             <GetButton app={a} toast={toast} compact />

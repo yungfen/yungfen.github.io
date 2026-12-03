@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { appById } from '../sim/apps.js'
 
-const ideas = [
+export const ideas = [
   { app: 'english-town', q: 'What if we could learn English in a virtual town?' },
   { app: 'tutoring', q: 'What if a quiz could be built from the textbook in minutes?' },
   { app: 'transport', q: 'What if kids learned vehicle words with pictures and sound?' },
@@ -11,7 +12,7 @@ const ideas = [
   { app: 'festivals', q: 'What if festivals could teach English culture?' }
 ]
 
-export default function IdeaBubbles({ onPick }) {
+export default function IdeaBubbles({ onPick, named = false, active = null }) {
   const [lit, setLit] = useState([])
   const [popping, setPopping] = useState(null)
 
@@ -25,7 +26,7 @@ export default function IdeaBubbles({ onPick }) {
   return (
     <div className="ideas" role="list" aria-label="Ideas behind my apps">
       {ideas.map((idea, i) => {
-        const on = lit.includes(idea.app)
+        const on = lit.includes(idea.app) || active === idea.app
         return (
           <button
             key={idea.app}
@@ -36,7 +37,9 @@ export default function IdeaBubbles({ onPick }) {
             onClick={() => pick(idea)}
           >
             <span className="idea-icon" aria-hidden="true">{on ? '💡' : '💭'}</span>
-            <span>{idea.q}</span>
+            {named
+              ? <span className="idea-named"><strong>{appById[idea.app].name}</strong><span>{idea.q}</span></span>
+              : <span>{idea.q}</span>}
             {popping === idea.app && <span className="idea-burst" aria-hidden="true">💡</span>}
           </button>
         )
