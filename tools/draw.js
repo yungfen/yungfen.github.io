@@ -50,7 +50,7 @@ cv.addEventListener('pointerdown',function(e){
  if(menus.some(function(m){return m.classList.contains('open');})){closeMenus();return;}
  cv.setPointerCapture(e.pointerId);
  if(mode==='eraser'){snap();cur={erasing:1,hit:0};erase(e);return;}
- if(mode==='text'){var ae=document.activeElement;if(ae&&notesLayer.contains(ae)){ae.blur();return;}e.preventDefault();addNote(pt(e));return;}
+ if(mode==='text'){var ae=document.activeElement;if(ae&&notesLayer.contains(ae)){ae.blur();return;}e.preventDefault();openComment(e.clientX,e.clientY,pt(e));return;}
  closeMenus();cur={c:color,w:width,d:dash,m:mode,p:[pt(e)]};redraw();});
 cv.addEventListener('pointermove',function(e){
  if(!cur)return;
@@ -67,7 +67,7 @@ function erase(e){var q=pt(e),n=items.length;items=items.filter(function(s){
 /* sticky notes */
 var NOTE_BG={'#ef4444':'#fee2e2','#f97316':'#ffedd5','#eab308':'#fef9c3','#22c55e':'#dcfce7','#3b82f6':'#dbeafe','#1f2937':'#f3f4f6'};
 function tint(c){var m=/^#([0-9a-f]{6})$/i.exec(c||'');if(!m)return '#fef9c3';var n=parseInt(m[1],16),f=function(v){return Math.round(v+(255-v)*0.85);};return 'rgb('+f(n>>16)+','+f((n>>8)&255)+','+f(n&255)+')';}
-function addNote(p){snap();var plain=tbg!=='card';var n={note:1,plain:plain?1:0,bg:tbg,size:Math.max(16,width*4),x:p[0],y:p[1]-(plain?12:0),c:color,text:'',id:Date.now()+''+Math.random()};items.push(n);changed();
+function addNote(p,txt){snap();var plain=tbg!=='card';var n={note:1,plain:plain?1:0,bg:tbg,size:Math.max(16,width*4),x:p[0],y:p[1]-(plain?12:0),c:color,text:txt||'',id:Date.now()+''+Math.random()};items.push(n);changed();if(txt)return n;
  var el=notesLayer.querySelector('[data-id="'+n.id+'"] .t');if(el){el.focus();setTimeout(function(){if(document.activeElement!==el&&items.indexOf(n)>=0)el.focus();},0);}}
 function renderNotes(){
  notesLayer.textContent='';
@@ -174,6 +174,12 @@ function css(){return ''+
 '.huek{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2),0 2px 4px rgba(0,0,0,.2);transform:translate(-50%,-50%);pointer-events:none}'+
 '.cprow{display:flex;gap:8px;align-items:center}.cpprev{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);flex:none}'+
 '.hex{all:unset;flex:1;min-width:0;border:1px solid #e5e7eb;border-radius:999px;padding:6px 12px;font:13px/1.2 ui-monospace,Menlo,monospace;color:#1f2937}.hex:focus{border-color:#fb923c}'+
+'.cmt{position:fixed;display:none;width:320px;box-sizing:border-box;padding:14px 14px 12px;background:#2b2b2b;color:#f5f5f5;border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.35);font:15px/1.5 -apple-system,"PingFang TC",system-ui,sans-serif;pointer-events:auto;z-index:3}'+
+'.cmt.open{display:block}.cmt textarea{all:unset;display:block;width:100%;box-sizing:border-box;min-height:48px;color:#f5f5f5;white-space:pre-wrap;font:15px/1.5 -apple-system,"PingFang TC",system-ui,sans-serif}.cmt textarea::placeholder{color:#8a8a8a}'+
+'.crow{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.cx{all:unset;cursor:pointer;padding:7px 14px;border-radius:12px;background:#454545;color:#f5f5f5;font-size:14px}.cx:hover{background:#525252}'+
+'.cgo{all:unset;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#3a3a3a;color:#8a8a8a;transition:all .15s}.cgo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}'+
+'.cgo.ready{background:linear-gradient(135deg,#fb923c,#f43f5e);color:#fff}'+
+'.cpin{position:fixed;display:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50% 50% 50% 0;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none}.cpin.show{display:block}'+
 '.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font:14px/1.4 -apple-system,"PingFang TC",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap}'+
 '.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}'+
 '';}
@@ -264,14 +270,14 @@ var cb=btn(g3,'trash','全部清除',function(){if(!items.length)return;snap();i
 sep();
 var g4=grp();
 var sendWrap=document.createElement('div');sendWrap.className='dd';sendWrap.dataset.k='send';g4.appendChild(sendWrap);
-var sb=btn(sendWrap,'send','放進 Claude 對話框 (Enter)',function(){closeMenus();doSend();});sb.classList.add('send');delete sb.dataset.k;
+var sb=btn(sendWrap,'send','放進 Claude 對話框 (Enter)',function(){closeMenus();doSend('');});sb.classList.add('send');delete sb.dataset.k;
 var sendBox=document.createElement('div');sendBox.className='menu sendbox';menus.push(sendBox);
 sendBox.innerHTML='<div class="st">傳給 Claude</div><textarea placeholder="想說什麼？（可以空白）"></textarea><div class="row"><span class="hint">Enter 送出・Shift+Enter 換行</span><button class="go">送出</button></div>';
 sendWrap.appendChild(sendBox);var ta=sendBox.querySelector('textarea');
 sendBox.addEventListener('click',function(ev){ev.stopPropagation();});
 ta.addEventListener('keydown',function(ev){ev.stopPropagation();if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();doSend();}if(ev.key==='Escape')closeMenus();});
 sendBox.querySelector('.go').onclick=doSend;
-function doSend(){var o={id:Date.now(),url:location.href,title:document.title,message:'',notes:window.__yfDrawNotes(),marks:items.filter(function(i){return !i.note;}).length};
+function doSend(msg){var o={id:Date.now(),url:location.href,title:document.title,message:msg||'',notes:window.__yfDrawNotes(),marks:items.filter(function(i){return !i.note;}).length};
  window.__yfDrawOutbox=o;closeMenus();toast('傳送中…');
  var t0=Date.now();(function wait(){if(window.__yfDrawOutbox!==o)return;if(o.taken){toast('✓ 已放進 Claude 對話框，打字後按 Enter 送出');return;}
   if(Date.now()-t0>8000){window.__yfDrawOutbox=null;toast('沒有連到 Claude，請改用📷截圖貼上');return;}setTimeout(wait,300);})();}
@@ -306,6 +312,22 @@ bar.addEventListener('pointermove',function(e){if(!rd)return;
 function endReorder(){if(!rd)return;if(rd.on){rd.el.classList.remove('moving');bar.classList.remove('reordering');suppress=true;setTimeout(function(){suppress=false;},0);saveOrder();place();}rd=null;}
 bar.addEventListener('pointerup',endReorder);bar.addEventListener('pointercancel',endReorder);
 bar.addEventListener('click',function(e){if(suppress){e.stopPropagation();e.preventDefault();}},true);
+/* click-to-comment popover */
+var cmt=document.createElement('div');cmt.className='cmt';
+cmt.innerHTML='<textarea rows="2" placeholder="在這個位置留言…"></textarea><div class="crow"><button class="cx">取消</button><button class="cgo" title="'+(VIA_CLAUDE?'貼上並送給 Claude':'貼在頁面上')+'"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button></div>';
+sh.appendChild(cmt);var cta=cmt.querySelector('textarea'),cgo=cmt.querySelector('.cgo'),cAt=null;
+function openComment(cx,cy,p){cAt=p;cmt.classList.add('open');var w=320,h=120;
+ cmt.style.left=Math.max(8,Math.min(innerWidth-w-8,cx-20))+'px';cmt.style.top=(cy+14+h>innerHeight?Math.max(8,cy-h-14):cy+14)+'px';
+ cta.value='';cgo.classList.remove('ready');cta.focus();setTimeout(function(){cta.focus();},0);showPin(cx,cy);}
+var pin=document.createElement('div');pin.className='cpin';sh.appendChild(pin);
+function showPin(cx,cy){pin.style.left=cx+'px';pin.style.top=cy+'px';pin.style.background=color;pin.classList.add('show');}
+function closeComment(){cmt.classList.remove('open');pin.classList.remove('show');cAt=null;}
+function submitComment(){var t=cta.value.trim();if(!t||!cAt){closeComment();return;}
+ var plain=tbg!=='card';addNote([cAt[0],cAt[1]+(plain?12:0)],t);closeComment();if(VIA_CLAUDE)doSend(t);else toast('已貼在頁面上');}
+cta.addEventListener('input',function(){cgo.classList.toggle('ready',!!cta.value.trim());});
+cta.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Escape')closeComment();if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submitComment();}});
+cmt.querySelector('.cx').onclick=function(e){e.stopPropagation();closeComment();};cgo.onclick=function(e){e.stopPropagation();submitComment();};
+cmt.addEventListener('pointerdown',function(e){e.stopPropagation();});
 function refreshBtns(){ub.disabled=!undoS.length;rb.disabled=!redoS.length;cb.disabled=!items.length;}
 function setMode(m){mode=m;for(var k in tools)tools[k].classList.toggle('on',k===m);
  cv.style.cursor=m==='text'?'text':m==='eraser'?'cell':'crosshair';if(!active)toggle();}
