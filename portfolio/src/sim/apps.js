@@ -89,7 +89,7 @@ export const apps = [
     // Desktop site, so the recording is landscape and shown letterboxed.
     video: '/sim/video/festivals.mp4',
     live: true,
-    liveWidth: 1024,
+    liveWidth: 560,
     poster: '/sim/video/festivals.jpg',
     videoFit: 'contain',
     tagline: 'Learn English through Western festivals'

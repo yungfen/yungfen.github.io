@@ -115,7 +115,8 @@ export default function Simulator({ request, start = 'lock', tour = null, onView
   const [touring, setTouring] = useState(!!tour)
   const [origin, setOrigin] = useState('50% 50%')
   const [toast, setToast] = useState(null)
-  const [mode, setMode] = useState('video')
+  // live: the real site runs in the phone; video: its recording (auto tour, or the visitor's choice)
+  const [mode, setMode] = useState(tour ? 'video' : 'live')
 
   useEffect(() => {
     if (!toast) return
@@ -130,7 +131,7 @@ export default function Simulator({ request, start = 'lock', tour = null, onView
       const b = e.currentTarget.getBoundingClientRect()
       setOrigin(`${((b.left + b.width / 2 - r.left) / r.width) * 100}% ${((b.top + b.height / 2 - r.top) / r.height) * 100}%`)
     }
-    setMode('video')
+    setMode('live')
     setView(id)
   }
   const goHome = () => setView('home')
@@ -148,7 +149,7 @@ export default function Simulator({ request, start = 'lock', tour = null, onView
   useEffect(() => {
     if (!request) return
     setOrigin('50% 50%')
-    setMode('video')
+    setMode('live')
     setTouring(false)
     setView(request.id)
   }, [request])
@@ -162,14 +163,14 @@ export default function Simulator({ request, start = 'lock', tour = null, onView
       {view !== 'lock' && <HomeScreen now={now} onOpen={open} />}
       {app && (
         <div className="ios-app-view" style={{ transformOrigin: origin }} key={app.id}>
-          {app.video && mode === 'video'
-            ? <ScreenVideo app={app} />
-            : app.live && app.url
-              ? <ScreenLive app={app} />
+          {app.live && app.url && mode === 'live'
+            ? <ScreenLive app={app} />
+            : app.video
+              ? <ScreenVideo app={app} />
               : <Screen app={app} now={now} toast={setToast} open={open} />}
-          {app.video && (
-            <button type="button" className="mode-pill" onClick={() => setMode(m => (m === 'video' ? 'demo' : 'video'))}>
-              {mode === 'video' ? (app.live ? 'Try it live ›' : 'Try it yourself ›') : '▶ Watch recording'}
+          {app.video && app.live && (
+            <button type="button" className="mode-pill" onClick={() => { setTouring(false); setMode(m => (m === 'video' ? 'live' : 'video')) }}>
+              {mode === 'video' ? 'Use it live ›' : '▶ Watch recording'}
             </button>
           )}
           <button type="button" className="ios-home-bar dark hit" onClick={goHome} aria-label="Go to home screen" />
