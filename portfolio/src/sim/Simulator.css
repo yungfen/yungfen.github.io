@@ -1351,3 +1351,27 @@
   font-weight: 700;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
+
+.scr-live {
+  top: 48px;
+  bottom: 22px;
+  background: #fff;
+  border-radius: 0 0 40px 40px;
+}
+
+.scr-live iframe {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+  background: #fff;
+}
+
+.live-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #666;
+  font-size: 14px;
+  pointer-events: none;
+}
