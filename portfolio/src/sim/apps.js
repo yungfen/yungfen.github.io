@@ -1,6 +1,7 @@
 // Apps shown on the simulated iPhone on the homepage.
 // video: optional real screen recording (e.g. '/sim/video/clipway.mp4'); it plays when the app opens.
 // poster: still frame shown while the video loads; videoFit: 'contain' letterboxes a landscape recording.
+// live: 'Try it live' runs the real site inside the phone (liveWidth: layout width for desktop-only sites).
 // kind: 'web' opens the live site, 'ios' is in TestFlight, 'appinventor' can be downloaded (Android .apk / App Inventor link).
 export const apps = [
   {
@@ -11,6 +12,7 @@ export const apps = [
     kind: 'web',
     url: 'https://english-town.yungfen.workers.dev/',
     video: '/sim/video/english-town.mp4',
+    live: true,
     poster: '/sim/video/english-town.jpg',
     tagline: 'Talk to AI residents in a 3D town'
   },
@@ -58,6 +60,7 @@ export const apps = [
     kind: 'web',
     url: 'https://make-time.netlify.app/',
     video: '/sim/video/make-time.mp4',
+    live: true,
     poster: '/sim/video/make-time.jpg',
     tagline: 'Tasks and focus timer'
   },
@@ -69,6 +72,7 @@ export const apps = [
     kind: 'web',
     url: 'https://daily-bible-quote-widget.netlify.app/',
     video: '/sim/video/bible.mp4',
+    live: true,
     poster: '/sim/video/bible.jpg',
     tagline: 'Bilingual daily scripture'
   },
@@ -81,6 +85,8 @@ export const apps = [
     url: 'https://learn-english-western-festival.netlify.app/',
     // Desktop site, so the recording is landscape and shown letterboxed.
     video: '/sim/video/festivals.mp4',
+    live: true,
+    liveWidth: 1024,
     poster: '/sim/video/festivals.jpg',
     videoFit: 'contain',
     tagline: 'Learn English through Western festivals'

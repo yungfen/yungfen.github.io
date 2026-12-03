@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { apps, appById, dock } from './apps.js'
 import { screens } from './registry.js'
 import StatusBar from './StatusBar.jsx'
@@ -74,6 +74,41 @@ function ScreenVideo({ app }) {
   )
 }
 
+// The real site, running live inside the phone. It is laid out at a phone
+// width (or `liveWidth` for desktop-only sites) and scaled to fit the screen.
+function ScreenLive({ app }) {
+  const box = useRef(null)
+  const [size, setSize] = useState(null)
+  const [loaded, setLoaded] = useState(false)
+  const width = app.liveWidth || 390
+
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight })
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const scale = size ? size.w / width : 1
+  return (
+    <div className="scr scr-live" ref={box}>
+      {size && (
+        <iframe
+          src={app.url}
+          title={`${app.name} (live)`}
+          allow="microphone; autoplay; fullscreen; clipboard-write"
+          onLoad={() => setLoaded(true)}
+          style={{ width, height: size.h / scale, transform: `scale(${scale})` }}
+        />
+      )}
+      {!loaded && <div className="live-loading">Loading {app.name}…</div>}
+    </div>
+  )
+}
+
 export default function Simulator({ request }) {
   const now = useClock()
   const [view, setView] = useState('lock')
@@ -118,10 +153,12 @@ export default function Simulator({ request }) {
         <div className="ios-app-view" style={{ transformOrigin: origin }} key={app.id}>
           {app.video && mode === 'video'
             ? <ScreenVideo app={app} />
-            : <Screen app={app} now={now} toast={setToast} open={open} />}
+            : app.live && app.url
+              ? <ScreenLive app={app} />
+              : <Screen app={app} now={now} toast={setToast} open={open} />}
           {app.video && (
             <button type="button" className="mode-pill" onClick={() => setMode(m => (m === 'video' ? 'demo' : 'video'))}>
-              {mode === 'video' ? 'Try it yourself ›' : '▶ Watch recording'}
+              {mode === 'video' ? (app.live ? 'Try it live ›' : 'Try it yourself ›') : '▶ Watch recording'}
             </button>
           )}
           <button type="button" className="ios-home-bar dark hit" onClick={goHome} aria-label="Go to home screen" />
