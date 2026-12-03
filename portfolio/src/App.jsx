@@ -367,7 +367,7 @@ function EarlierCard({ project }) {
 
 // Web3Forms access key (public by design; it only lets this form email Tiffany).
 // Until it is filled in, Send falls back to opening the visitor's mail app.
-const WEB3FORMS_KEY = ''
+const WEB3FORMS_KEY = '6c5357b5-8da8-40a4-bfee-1564faa4afea'
 const CONTACT_EMAIL = 'tiff2021any@gmail.com'
 
 function Contact() {
