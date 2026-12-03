@@ -324,7 +324,7 @@ sep();
 var g3=grp();
 var ub=btn(g3,'undo','返回 (⌘Z)',undo);
 var rb=btn(g3,'redo','下一步 (⌘⇧Z)',redo);
-var cb=btn(g3,'trash','全部清除',function(){if(!items.length)return;snap();items=[];changed();toast('已清除，按返回可以復原');});
+var cb=btn(g3,'trash','全部清除',function(){if(!items.length)return;snap();items=[];changed();toast('已清除，按返回可以復原');});g1.insertBefore(cb,tools.eraser.nextSibling);
 sep();
 var g4=grp();
 var sendWrap=document.createElement('div');sendWrap.className='dd';sendWrap.dataset.k='send';g4.appendChild(sendWrap);
@@ -350,7 +350,7 @@ dropdown(g4,'主題色',[['A','白色'],['B','深色'],['C','暖白']].map(funct
  var hr=document.createElement('div');hr.style.cssText='height:1px;background:#eee;margin:4px 6px';m.appendChild(hr);m.appendChild(it);})();
 btn(g4,'close','關閉 (Esc)',function(){close();});
 /* reorder items by dragging */
-var ORDKEY='yf-draw-order';
+var ORDKEY='yf-draw-order2';
 function saveOrder(){var o=[].map.call(bar.querySelectorAll('.grp'),function(g){return [].filter.call(g.children,function(c){return c.dataset.k;}).map(function(c){return c.dataset.k;});});try{localStorage.setItem(ORDKEY,JSON.stringify(o));}catch(e){}}
 function loadOrder(){try{var o=JSON.parse(localStorage.getItem(ORDKEY)||'null');if(!o)return;var gs=bar.querySelectorAll('.grp');
  o.forEach(function(keys,i){var g=gs[i];if(!g)return;keys.forEach(function(k){var el=[].filter.call(bar.querySelectorAll('[data-k]'),function(x){return x.dataset.k===k&&x.parentNode.classList.contains('grp');})[0];if(el)g.appendChild(el);});});}catch(e){}}
