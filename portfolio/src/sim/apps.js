@@ -38,8 +38,9 @@ export const apps = [
   },
   {
     id: 'book-collector',
-    name: 'Books',
+    name: 'Book Collector',
     icon: '📚',
+    iconImg: '/sim/icons/book-collector.png',
     bg: 'linear-gradient(145deg, #f3d9b1, #e8916b)',
     kind: 'ios',
     status: 'TestFlight beta',
