@@ -82,7 +82,7 @@ const ON_MY_OWN = 'Solo final project for a course. I designed, built, tested an
 const OWN_USE = 'I use it myself day to day.'
 const details = {
   'english-town': { project: 'English Town', role: ENGLISH_TOWN },
-  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER, usedBy: 'One of my tutoring students and one parent use the homework page, since December 2026.' },
+  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER, usedBy: 'The parent of one of my tutoring students uses the homework page, since December 2026.' },
   festivals: { project: 'Learn English Through Western Festivals', role: ON_MY_OWN },
   transport: { project: 'English Learning App', role: ON_MY_OWN },
   'book-collector': { project: 'Book Collect', role: PRODUCT_OWNER, usedBy: OWN_USE },
