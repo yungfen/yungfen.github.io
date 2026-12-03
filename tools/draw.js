@@ -50,7 +50,7 @@ cv.addEventListener('pointerdown',function(e){
  if(menus.some(function(m){return m.classList.contains('open');})){closeMenus();return;}
  cv.setPointerCapture(e.pointerId);
  if(mode==='eraser'){snap();cur={erasing:1,hit:0};erase(e);return;}
- if(mode==='text'){var ae=document.activeElement;if(ae&&notesLayer.contains(ae)){ae.blur();return;}e.preventDefault();openComment(e.clientX,e.clientY,pt(e));return;}
+ if(mode==='text'){var ae=document.activeElement;if(ae&&notesLayer.contains(ae)){ae.blur();return;}e.preventDefault();if(VIA_CLAUDE)openComment(e.clientX,e.clientY,pt(e));else addNote(pt(e));return;}
  closeMenus();cur={c:color,w:width,d:dash,m:mode,p:[pt(e)]};redraw();});
 cv.addEventListener('pointermove',function(e){
  if(!cur)return;
