@@ -2,7 +2,7 @@
 var ID='__yf_draw__';
 var old=document.getElementById(ID);
 if(old){old.__close();return;}
-var THEME=window.__yfDrawTheme||'A';var VIA_CLAUDE=!!window.__yfDrawViaClaude;
+var MAC=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||''),KZ=MAC?'⌘Z':'Ctrl+Z',KSZ=MAC?'⌘⇧Z':'Ctrl+Shift+Z',KV=MAC?'⌘V':'Ctrl+V',KSHOT=MAC?'⌘+Control+Shift+4':'Win+Shift+S';var THEME=window.__yfDrawTheme||'A';var VIA_CLAUDE=!!window.__yfDrawViaClaude;
 var dpr=window.devicePixelRatio||1;
 var root=document.createElement('div');root.id=ID;
 root.style.cssText='position:fixed;inset:0;z-index:2147483646;pointer-events:none;';
@@ -329,8 +329,8 @@ dropdown(g2,'文字底色',[['none','無底色'],['soft','淡色底']].map(funct
  setMode('text');});
 sep();
 var g3=grp();
-var ub=btn(g3,'undo','返回 (⌘Z)',undo);
-var rb=btn(g3,'redo','下一步 (⌘⇧Z)',redo);
+var ub=btn(g3,'undo','返回 ('+KZ+')',undo);
+var rb=btn(g3,'redo','下一步 ('+KSZ+')',redo);
 var cb=btn(g3,'trash','全部清除',function(){if(!items.length)return;snap();items=[];changed();toast('已清除，按返回可以復原');});
 sep();
 var g4=grp();
@@ -402,7 +402,7 @@ function toggle(){active=!active;cv.style.pointerEvents=active?'auto':'none';pb.
 var tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show');},2200);}
 /* one-click screenshot -> clipboard */
 function shot(){
- if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.ClipboardItem){toast('這個瀏覽器不支援，請用 ⌘+Control+Shift+4');return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.ClipboardItem){toast('這個瀏覽器不支援，請用 '+KSHOT);return;}
  var blobP=navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser'},audio:false,preferCurrentTab:true,selfBrowserSurface:'include'}).then(function(stream){
   host.style.visibility='hidden';
   var v=document.createElement('video');v.muted=true;v.srcObject=stream;
@@ -412,7 +412,7 @@ function shot(){
    return new Promise(function(r){c.toBlob(r,'image/png');});
   });
  });
- navigator.clipboard.write([new ClipboardItem({'image/png':blobP})]).then(function(){toast('✓ 截圖已複製，到對話框按 ⌘V 貼上');},function(){host.style.visibility='';toast('沒有截到，可以改用 ⌘+Control+Shift+4');});
+ navigator.clipboard.write([new ClipboardItem({'image/png':blobP})]).then(function(){toast('✓ 截圖已複製，到對話框按 '+KV+' 貼上');},function(){host.style.visibility='';toast('沒有截到，可以改用 '+KSHOT);});
 }
 /* drag toolbar */
 var DOCKKEY='yf-draw-dock',dockSide='top',dockPos=0.5,M=12;
