@@ -6,6 +6,7 @@ import Hero from './hero/Hero.jsx'
 const projects = [
   {
     title: 'English Town',
+    year: '2026',
     subtitle: 'VR English Practice',
     url: 'https://english-town.yungfen.workers.dev/',
     image: '/screenshots/english-town.png',
@@ -16,6 +17,7 @@ const projects = [
   },
   {
     title: 'Make Time',
+    year: '2023 & 2026',
     subtitle: 'Cross-platform time management',
     url: 'https://make-time.netlify.app/',
     image: '/screenshots/make-time.png',
@@ -26,6 +28,7 @@ const projects = [
   },
   {
     title: 'Daily Bible Quote',
+    year: '2025–2026',
     subtitle: 'Bilingual scripture widget',
     url: 'https://daily-bible-quote-widget.netlify.app/',
     image: '/screenshots/bible.png',
@@ -38,6 +41,7 @@ const projects = [
 const sideProjects = [
   {
     title: 'Clipway',
+    year: '2026',
     subtitle: 'Saved posts → trip itinerary',
     icon: '🧭',
     image: '/screenshots/clipway.png',
@@ -61,6 +65,7 @@ const sideProjects = [
   },
   {
     title: 'Book Collect',
+    year: '2026',
     subtitle: 'Reading log with an AI librarian',
     icon: '📚',
     gallery: [
@@ -89,6 +94,7 @@ const sideProjects = [
   },
   {
     title: 'Tutoring Toolkit',
+    year: '2026',
     subtitle: 'Test generator + class records',
     icon: '📝',
     description: ['Quiz questions from Taiwan junior-high textbooks (Hanlin, Grade 8)', 'Edit in the page, print student and teacher versions', 'Class records track mistakes for the next quiz'],

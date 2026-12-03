@@ -8,6 +8,7 @@
 export const apps = [
   {
     id: 'english-town',
+    year: '2026',
     name: 'English Town',
     icon: '🏘️',
     iconImg: '/sim/icons/english-town.png',
@@ -21,6 +22,7 @@ export const apps = [
   },
   {
     id: 'tutoring',
+    year: '2026',
     name: 'Tutoring',
     icon: '📝',
     bg: 'linear-gradient(145deg, #f6c177, #e07b53)',
@@ -40,6 +42,7 @@ export const apps = [
   },
   {
     id: 'book-collector',
+    year: '2026',
     name: 'Book Collect',
     icon: '📚',
     iconImg: '/sim/icons/book-collector.png',
@@ -50,6 +53,7 @@ export const apps = [
   },
   {
     id: 'clipway',
+    year: '2026',
     name: 'Clipway',
     icon: '🧭',
     iconImg: '/sim/icons/clipway.png',
@@ -60,6 +64,7 @@ export const apps = [
   },
   {
     id: 'make-time',
+    year: '2023 & 2026',
     name: 'Make Time',
     icon: '⏳',
     bg: 'linear-gradient(145deg, #9ccfd8, #4f8a8b)',
@@ -72,6 +77,7 @@ export const apps = [
   },
   {
     id: 'bible',
+    year: '2025–2026',
     name: 'Daily Verse',
     icon: '✨',
     iconImg: '/sim/icons/bible.svg',
