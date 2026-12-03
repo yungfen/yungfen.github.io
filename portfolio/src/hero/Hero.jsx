@@ -82,7 +82,7 @@ const ON_MY_OWN = 'Solo project. I designed, built, tested and deployed it mysel
 const details = {
   'english-town': { project: 'English Town', role: WITH_CLAUDE },
   tutoring: { project: "Teacher's Portal", role: WITH_CLAUDE },
-  festivals: { project: 'English Learning Website — Western Festivals', role: ON_MY_OWN },
+  festivals: { project: 'Learn English Through Western Festivals', role: ON_MY_OWN },
   transport: { project: 'English Learning App', role: ON_MY_OWN },
   'book-collector': { project: 'Book Collect', role: WITH_CLAUDE },
   clipway: { project: 'Clipway', role: WITH_CLAUDE },

@@ -38,7 +38,7 @@ function AppIcon({ app, onOpen, label = true }) {
   return (
     <button type="button" className="ios-app" onClick={e => onOpen(app.id, e)} aria-label={`Open ${app.name}`}>
       <span className="ios-icon" style={iconStyle(app)}>{iconGlyph(app)}</span>
-      {label && <span className="ios-app-name">{app.name}</span>}
+      {label && <span className="ios-app-name">{app.label || app.name}</span>}
     </button>
   )
 }

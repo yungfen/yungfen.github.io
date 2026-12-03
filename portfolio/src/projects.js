@@ -116,7 +116,7 @@ export const earlierProjects = [
     tech: ['Swift', 'UI Design', 'Project Management']
   },
   {
-    title: 'English Learning Website — Western Festivals',
+    title: 'Learn English Through Western Festivals',
     year: '2023',
     url: 'https://learn-english-western-festival.netlify.app/',
     image: '/screenshots/legacy/western-festivals.png',
