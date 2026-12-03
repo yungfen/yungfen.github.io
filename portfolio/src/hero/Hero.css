@@ -120,3 +120,4 @@
 .applist-text .applist-kind { padding: 1px 7px; border-radius: 999px; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; color: #2f6f8f; background: #e3f1f8; }
 .applist-text .applist-kind.kind-ios { color: #8a4b2a; background: #fbe9dc; }
 .applist-text .applist-kind.kind-appinventor { color: #3f6b3a; background: #e6f2e0; }
+.applist-head { flex-direction: column; align-items: flex-start; }
