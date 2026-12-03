@@ -91,9 +91,9 @@ export const sideProjects = [
   {
     title: 'Teacher\'s Portal',
     year: '2026',
-    subtitle: 'Test generator + class records',
+    subtitle: 'Lesson prep, quizzes and class records',
     icon: '📝',
-    description: ['Quiz questions from Taiwan junior-high textbooks (Hanlin, Grade 8)', 'Edit in the page, print student and teacher versions', 'Class records track mistakes for the next quiz'],
+    description: ['Before class: lesson slides and a question bank, with AI drafting vocabulary lists and quiz questions', 'In class: worksheets, tests, and games students join from their phones with a PIN', 'Tutoring: photograph the homework, and AI lists the tasks and sets up a timed plan', 'After class: student records, scores and written comments'],
     tech: ['JavaScript', 'HTML/CSS', 'Python'],
     accent: 'iris',
     platforms: ['Web']

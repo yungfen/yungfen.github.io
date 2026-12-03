@@ -30,7 +30,7 @@ const groups = [
     title: 'For English teachers and learners',
     ideas: [
       { app: 'english-town', q: 'What if we could learn English in a virtual town?' },
-      { app: 'tutoring', q: 'What if a quiz could be built from the textbook in minutes?' },
+      { app: 'tutoring', q: 'What if lesson prep, quizzes and class records lived in one place?' },
       { app: 'festivals', q: 'What if festivals could teach English culture?' },
       { app: 'transport', q: 'What if kids learned vehicle words with pictures and sound?' }
     ]

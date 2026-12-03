@@ -30,7 +30,7 @@ export const apps = [
     kind: 'web',
     url: 'https://teachertiff.pages.dev/',
     live: true,
-    tagline: 'Grade 8 quiz generator + class records'
+    tagline: 'Lesson prep, quizzes and class records'
   },
   {
     id: 'transport',
