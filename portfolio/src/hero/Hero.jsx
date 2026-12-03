@@ -45,6 +45,8 @@ const groups = [
   }
 ]
 
+const kindLabel = { web: 'Web app', ios: 'iOS app', appinventor: 'Android app' }
+
 function AppList({ onPick, active }) {
   return groups.map(group => (
     <section key={group.title} className="appgroup">
@@ -56,7 +58,13 @@ function AppList({ onPick, active }) {
             <li key={id}>
               <button type="button" className={`applist-row${active === id ? ' on' : ''}`} onClick={() => onPick(id)}>
                 <span className="ios-icon sm" style={iconStyle(a)}>{iconGlyph(a)}</span>
-                <span className="applist-text"><strong>{a.name}</strong><span>{q}</span></span>
+                <span className="applist-text">
+                  <span className="applist-head">
+                    <strong>{a.name}</strong>
+                    <span className={`applist-kind kind-${a.kind}`}>{kindLabel[a.kind]}</span>
+                  </span>
+                  <span>{q}</span>
+                </span>
               </button>
             </li>
           )

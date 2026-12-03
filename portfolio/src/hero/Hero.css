@@ -115,3 +115,8 @@
 
 .appgroup + .appgroup { margin-top: 1.1rem; }
 .appgroup-title { margin: 0 0 0.5rem; font-family: 'SF Mono', ui-monospace, monospace; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+
+.applist-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.45rem; margin-bottom: 2px; }
+.applist-text .applist-kind { padding: 1px 7px; border-radius: 999px; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; color: #2f6f8f; background: #e3f1f8; }
+.applist-text .applist-kind.kind-ios { color: #8a4b2a; background: #fbe9dc; }
+.applist-text .applist-kind.kind-appinventor { color: #3f6b3a; background: #e6f2e0; }
