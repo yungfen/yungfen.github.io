@@ -121,3 +121,23 @@
 .applist-text .applist-kind.kind-ios { color: #8a4b2a; background: #fbe9dc; }
 .applist-text .applist-kind.kind-appinventor { color: #3f6b3a; background: #e6f2e0; }
 .applist-head { flex-direction: column; align-items: flex-start; }
+
+/* one project on its own */
+.appdetail { animation: appdetail-in 0.35s ease both; }
+@keyframes appdetail-in { from { opacity: 0; transform: translateX(-12px); } }
+.appdetail-back { padding: 0.4rem 0.9rem; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.85rem; cursor: pointer; }
+.appdetail-back:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+.appdetail-head { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 0.75rem; }
+.appdetail-head .ios-icon { flex: none; }
+.appdetail-head h2 { margin: 0 0 0.3rem; font-size: clamp(1.8rem, 3.2vw, 2.6rem); line-height: 1.1; }
+.appdetail .applist-kind { padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; color: #2f6f8f; background: #e3f1f8; }
+.appdetail .applist-kind.kind-ios { color: #8a4b2a; background: #fbe9dc; }
+.appdetail .applist-kind.kind-appinventor { color: #3f6b3a; background: #e6f2e0; }
+.appdetail-q { margin: 0 0 1.25rem; font-size: 1.15rem; color: var(--text-muted); }
+.appdetail-facts { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.9rem 1rem; margin: 0 0 1.5rem; }
+.appdetail-facts dt { font-family: 'SF Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); padding-top: 0.2rem; }
+.appdetail-facts dd { margin: 0; line-height: 1.5; }
+.appdetail-facts ul { margin: 0; padding-left: 1.1rem; }
+.appdetail-link { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 999px; background: var(--text); color: #fff; font-size: 0.9rem; text-decoration: none; }
+@media (max-width: 700px) { .appdetail-facts { grid-template-columns: 1fr; gap: 0.2rem 0; } .appdetail-facts dd { margin-bottom: 0.7rem; } }
+@media (prefers-reduced-motion: reduce) { .appdetail { animation: none; } }

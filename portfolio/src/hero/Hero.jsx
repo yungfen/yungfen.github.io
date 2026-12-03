@@ -1,6 +1,8 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import Simulator from '../sim/Simulator.jsx'
 import { appById, iconStyle, iconGlyph } from '../sim/apps.js'
+import { allProjects, earlierProjects } from '../projects.js'
+import { confirmLeave } from '../confirmLeave.js'
 import './Hero.css'
 
 const PhoneScene = lazy(() => import('./PhoneScene.jsx'))
@@ -74,7 +76,70 @@ function AppList({ onPick, active }) {
   ))
 }
 
+// Which project entry describes each phone app, and what Tiffany did on it.
+const WITH_CLAUDE = 'Solo project. I found the need, designed the product, built it in collaboration with Claude, then tested and deployed it.'
+const ON_MY_OWN = 'Solo project. I designed, built, tested and deployed it myself.'
+const details = {
+  'english-town': { project: 'English Town', role: WITH_CLAUDE },
+  tutoring: { project: "Teacher's Portal", role: WITH_CLAUDE },
+  festivals: { project: 'English Learning Website — Western Festivals', role: ON_MY_OWN },
+  transport: { project: 'English Learning App', role: ON_MY_OWN },
+  'book-collector': { project: 'Book Collect', role: WITH_CLAUDE },
+  clipway: { project: 'Clipway', role: WITH_CLAUDE },
+  'make-time': { project: 'Make Time', role: 'Solo project. I built the first version on my own in 2023, then redesigned and rebuilt it in collaboration with Claude in 2026.' },
+  bible: { project: 'Daily Bible Quote', role: WITH_CLAUDE }
+}
+const findProject = title => [...allProjects, ...earlierProjects].find(p => p.title === title)
+const questionOf = id => groups.flatMap(g => g.ideas).find(i => i.app === id)?.q
+
+// One project on its own: what it is, when, and what Tiffany did. The phone runs it alongside.
+function AppDetail({ id, onBack }) {
+  const a = appById[id]
+  const d = details[id]
+  const project = findProject(d.project) || {}
+  const points = Array.isArray(project.description) ? project.description : project.description ? [project.description] : []
+  return (
+    <div className="appdetail">
+      <button type="button" className="appdetail-back" onClick={onBack}>← All apps</button>
+      <div className="appdetail-head">
+        <span className="ios-icon" style={iconStyle(a)}>{iconGlyph(a)}</span>
+        <div>
+          <h2>{a.name}</h2>
+          <span className={`applist-kind kind-${a.kind}`}>{kindLabel[a.kind]}{a.year ? ` · ${a.year}` : ''}</span>
+        </div>
+      </div>
+      <p className="appdetail-q">{questionOf(id)}</p>
+      <dl className="appdetail-facts">
+        <dt>My role</dt>
+        <dd>{d.role}</dd>
+        {points.length > 0 && (
+          <>
+            <dt>What it does</dt>
+            <dd><ul>{points.map(pt => <li key={pt}>{pt}</li>)}</ul></dd>
+          </>
+        )}
+        {project.tech && (
+          <>
+            <dt>Built with</dt>
+            <dd className="tech-row">{project.tech.map(t => <span key={t} className="tech">{t}</span>)}</dd>
+          </>
+        )}
+        {(a.status || project.status) && (
+          <>
+            <dt>Status</dt>
+            <dd>{a.status || project.status}</dd>
+          </>
+        )}
+      </dl>
+      {a.url && (
+        <a href={a.url} target="_blank" rel="noopener noreferrer" onClick={confirmLeave} className="appdetail-link">Open the full site ↗</a>
+      )}
+    </div>
+  )
+}
+
 export default function Hero() {
+  const [detail, setDetail] = useState(null)
   const [ready, setReady] = useState(!hasWebGL)
   const [skip, setSkip] = useState(true)
   const [active, setActive] = useState(null)
@@ -82,6 +147,7 @@ export default function Hero() {
   const phoneRef = useRef(null)
 
   const openApp = id => {
+    setDetail(id)
     setSkip(true)
     setRequest(r => ({ id, n: (r?.n ?? 0) + 1 }))
     const box = phoneRef.current?.getBoundingClientRect()
@@ -93,18 +159,24 @@ export default function Hero() {
   return (
     <header className={`hero ${ready ? 'ready' : 'intro'}`}>
       <div className="hero-text">
-        <span className="eyebrow">Yung-Fen (Tiffany) Liu · Digital Portfolio</span>
-        <h1>
-          Turn ideas<br />
-          <em>into products</em>
-        </h1>
-        <p className="lede">
-          I build web and iOS apps for English teachers and learners, and for the
-          things I love.
-        </p>
-        <p className="hero-hint">Tap an app to use it on the phone.</p>
-        <AppList onPick={openApp} active={active} />
-        <a href="#projects" className="hero-link">See all projects ↓</a>
+        {detail ? (
+          <AppDetail id={detail} onBack={() => setDetail(null)} />
+        ) : (
+          <>
+            <span className="eyebrow">Yung-Fen (Tiffany) Liu · Digital Portfolio</span>
+            <h1>
+              Turn ideas<br />
+              <em>into products</em>
+            </h1>
+            <p className="lede">
+              I build web and iOS apps for English teachers and learners, and for the
+              things I love.
+            </p>
+            <p className="hero-hint">Tap an app to use it on the phone.</p>
+            <AppList onPick={openApp} active={active} />
+            <a href="#projects" className="hero-link">See all projects ↓</a>
+          </>
+        )}
       </div>
 
       <div className="hero-phone" ref={phoneRef}>

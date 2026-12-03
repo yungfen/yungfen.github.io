@@ -23,7 +23,7 @@ export const apps = [
   {
     id: 'tutoring',
     year: '2026',
-    name: 'Tutoring',
+    name: "Teacher's Portal",
     icon: '📝',
     bg: 'linear-gradient(145deg, #f6c177, #e07b53)',
     kind: 'web',
@@ -78,7 +78,7 @@ export const apps = [
   {
     id: 'bible',
     year: '2025–2026',
-    name: 'Daily Verse',
+    name: 'Daily Bible Quote',
     icon: '✨',
     iconImg: '/sim/icons/bible.svg',
     bg: 'linear-gradient(145deg, #f6c177, #b9832f)',
