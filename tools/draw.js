@@ -181,6 +181,7 @@ function css(){return ''+
 '.b:hover .tip{opacity:1}'+
 '.sep{background:'+themes.sep+';width:1px;height:22px;margin:0 4px}'+
 '.sw{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.12);cursor:pointer;margin:0 2px;transition:transform .1s}'+
+'.bar.v .sw{margin:5px 2px}'+
 '.sw.on{box-shadow:0 0 0 2px '+themes.ring+';transform:scale(1.1)}'+
 '.dot{border-radius:50%;background:currentColor}'+
 '.grip{width:20px;opacity:.5}.bar.v .grip{width:34px;height:20px}.bar.v .grip svg{transform:rotate(90deg)}'+
