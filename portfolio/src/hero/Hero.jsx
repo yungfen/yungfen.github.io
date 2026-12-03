@@ -30,7 +30,7 @@ const groups = [
     title: 'For English teachers and learners',
     ideas: [
       { app: 'english-town', q: 'What if we could learn English in a virtual town?' },
-      { app: 'tutoring', q: 'What if lesson prep, quizzes and class records lived in one place?' },
+      { app: 'tutoring', q: 'What if a photo of the homework became a plan for the evening?' },
       { app: 'festivals', q: 'What if festivals could teach English culture?' },
       { app: 'transport', q: 'What if kids learned vehicle words with pictures and sound?' }
     ]
@@ -88,10 +88,11 @@ const ENGLISH_TOWN = [
   'Learned Blender and modeled a fitting room myself.'
 ]
 const ON_MY_OWN = 'Solo final project for a course. I designed, built, tested and deployed it myself.'
+const PRODUCT_OWNER_TEACHER = 'Product owner. I built it around my own work as a teacher and tutor, to cut prep and admin time: I defined the problems, made the design decisions, tested each build and approved releases; AI agents (Claude) wrote the code.'
 const OWN_USE = 'I use it myself day to day.'
 const details = {
   'english-town': { project: 'English Town', role: ENGLISH_TOWN },
-  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER, usedBy: 'The parent of one of my tutoring students uses the homework page, since December 2026.' },
+  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER_TEACHER, usedBy: 'The parent of one of my tutoring students uses the homework page, since December 2026.' },
   festivals: { project: 'Learn English Through Western Festivals', role: ON_MY_OWN },
   transport: { project: 'English Learning App', role: ON_MY_OWN },
   'book-collector': { project: 'Book Collect', role: PRODUCT_OWNER, usedBy: OWN_USE },

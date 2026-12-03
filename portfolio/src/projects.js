@@ -91,9 +91,9 @@ export const sideProjects = [
   {
     title: 'Teacher\'s Portal',
     year: '2026',
-    subtitle: 'Lesson prep, quizzes and class records',
+    subtitle: 'A teacher\'s workbench for tutoring and class prep',
     icon: '📝',
-    description: ['Before class: lesson slides and a question bank, with AI drafting vocabulary lists and quiz questions', 'In class: worksheets, tests, and games students join from their phones with a PIN', 'Tutoring: photograph the homework, and AI lists the tasks and sets up a timed plan', 'After class: student records, scores and written comments'],
+    description: ['Tutoring homework: photograph the homework, and AI lists the tasks, plans the session and times each one', 'Study plans: photograph the exam scope, and AI schedules which lesson to review each day', 'Class records and test mistakes are saved under each student, and the next test is more likely to draw the words that student got wrong', 'Also: AI-built lesson slides, classroom games students join by PIN, worksheets and tests, and written comments'],
     tech: ['JavaScript', 'HTML/CSS', 'Python'],
     accent: 'iris',
     platforms: ['Web']

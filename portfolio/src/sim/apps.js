@@ -28,9 +28,7 @@ export const apps = [
     icon: '📝',
     bg: 'linear-gradient(145deg, #f6c177, #e07b53)',
     kind: 'web',
-    url: 'https://teachertiff.pages.dev/',
-    live: true,
-    tagline: 'Lesson prep, quizzes and class records'
+    tagline: 'Tutoring homework, study plans and class prep'
   },
   {
     id: 'transport',
