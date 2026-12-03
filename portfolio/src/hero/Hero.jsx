@@ -24,33 +24,46 @@ function FlatPhone({ request, onView }) {
 
 // The phone plays these recordings in turn until the visitor touches it.
 // Every app started as a question; each card names the app and opens it on the phone.
-const ideas = [
-  { app: 'english-town', q: 'What if we could learn English in a virtual town?' },
-  { app: 'tutoring', q: 'What if a quiz could be built from the textbook in minutes?' },
-  { app: 'transport', q: 'What if kids learned vehicle words with pictures and sound?' },
-  { app: 'book-collector', q: 'What if my bookshelf had an AI reading buddy?' },
-  { app: 'clipway', q: 'What if saved posts became a trip plan?' },
-  { app: 'make-time', q: 'What if my to-do list followed me everywhere?' },
-  { app: 'bible', q: 'What if a daily verse came in two languages?' },
-  { app: 'festivals', q: 'What if festivals could teach English culture?' }
+const groups = [
+  {
+    title: 'For English teachers and learners',
+    ideas: [
+      { app: 'english-town', q: 'What if we could learn English in a virtual town?' },
+      { app: 'tutoring', q: 'What if a quiz could be built from the textbook in minutes?' },
+      { app: 'festivals', q: 'What if festivals could teach English culture?' },
+      { app: 'transport', q: 'What if kids learned vehicle words with pictures and sound?' }
+    ]
+  },
+  {
+    title: 'For the things I love',
+    ideas: [
+      { app: 'book-collector', q: 'What if my bookshelf had an AI reading buddy?' },
+      { app: 'clipway', q: 'What if saved posts became a trip plan?' },
+      { app: 'make-time', q: 'What if my to-do list followed me everywhere?' },
+      { app: 'bible', q: 'What if a daily verse came in two languages?' }
+    ]
+  }
 ]
 
 function AppList({ onPick, active }) {
-  return (
-    <ul className="applist">
-      {ideas.map(({ app: id, q }) => {
-        const a = appById[id]
-        return (
-          <li key={id}>
-            <button type="button" className={`applist-row${active === id ? ' on' : ''}`} onClick={() => onPick(id)}>
-              <span className="ios-icon sm" style={iconStyle(a)}>{iconGlyph(a)}</span>
-              <span className="applist-text"><strong>{a.name}</strong><span>{q}</span></span>
-            </button>
-          </li>
-        )
-      })}
-    </ul>
-  )
+  return groups.map(group => (
+    <section key={group.title} className="appgroup">
+      <h2 className="appgroup-title">{group.title}</h2>
+      <ul className="applist">
+        {group.ideas.map(({ app: id, q }) => {
+          const a = appById[id]
+          return (
+            <li key={id}>
+              <button type="button" className={`applist-row${active === id ? ' on' : ''}`} onClick={() => onPick(id)}>
+                <span className="ios-icon sm" style={iconStyle(a)}>{iconGlyph(a)}</span>
+                <span className="applist-text"><strong>{a.name}</strong><span>{q}</span></span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  ))
 }
 
 export default function Hero() {
@@ -81,7 +94,7 @@ export default function Hero() {
           I build web and iOS apps for English teachers and learners, and for the
           things I love.
         </p>
-        <p className="hero-hint">8 apps, each from a real classroom or everyday question. Tap one to use it on the phone.</p>
+        <p className="hero-hint">Tap an app to use it on the phone.</p>
         <AppList onPick={openApp} active={active} />
         <a href="#projects" className="hero-link">See all projects ↓</a>
       </div>
