@@ -78,7 +78,7 @@ function AppList({ onPick, active }) {
 // Which project entry describes each phone app, and what Tiffany did on it.
 const PRODUCT_OWNER = 'Product owner. I defined the problem, made the design decisions, tested each build and approved releases; AI agents (Claude) wrote the code.'
 const ENGLISH_TOWN = "Product owner and research designer. I found the problem while teaching EFL students in Taiwan and made the design decisions: the town's layout and facilities, its characters, and rules such as NPCs who act as friends rather than teachers. I designed how learning is measured (speaking-fluency metrics, uptake coding after Lyster & Ranta, A/B groups), set the acceptance criteria, reviewed every build by playing it myself, and approved each release. I gathered feedback from 2 students and 2 teachers. AI agents (Claude) wrote the code, built the 3D models and ran the deployments under my direction. I learned Blender and modeled a fitting room myself."
-const ON_MY_OWN = 'Solo project. I designed, built, tested and deployed it myself.'
+const ON_MY_OWN = 'Solo final project for a course. I designed, built, tested and deployed it myself.'
 const OWN_USE = 'I use it myself day to day.'
 const details = {
   'english-town': { project: 'English Town', role: ENGLISH_TOWN },
