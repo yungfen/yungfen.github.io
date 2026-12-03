@@ -49,6 +49,7 @@ export const apps = [
     id: 'clipway',
     name: 'Clipway',
     icon: '🧭',
+    iconImg: '/sim/icons/clipway.png',
     bg: 'linear-gradient(145deg, #9ccfd8, #31748f)',
     kind: 'ios',
     status: 'TestFlight beta',
