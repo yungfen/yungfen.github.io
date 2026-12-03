@@ -24,7 +24,7 @@ export const apps = [
     id: 'tutoring',
     year: '2026',
     name: "Teacher's Portal",
-    label: 'Teacher',
+    label: 'Portal',
     icon: '📝',
     bg: 'linear-gradient(145deg, #f6c177, #e07b53)',
     kind: 'web',
