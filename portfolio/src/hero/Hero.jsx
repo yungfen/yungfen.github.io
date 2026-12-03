@@ -85,7 +85,7 @@ const details = {
   transport: { project: 'English Learning App', role: ON_MY_OWN },
   'book-collector': { project: 'Book Collect', role: WITH_CLAUDE },
   clipway: { project: 'Clipway', role: WITH_CLAUDE },
-  'make-time': { project: 'Make Time', role: 'Solo project. I built the first version on my own in 2023, then redesigned and rebuilt it in collaboration with Claude in 2026.' },
+  'make-time': { project: 'Make Time', role: 'I wrote the original iOS app myself in SwiftUI in 2023. In 2026 I rebuilt it as a cross-platform app as product owner: I made the design decisions, tested each build and approved releases, and AI agents (Claude) wrote the code.' },
   bible: { project: 'Daily Bible Quote', role: WITH_CLAUDE }
 }
 const findProject = title => [...allProjects, ...earlierProjects].find(p => p.title === title)
