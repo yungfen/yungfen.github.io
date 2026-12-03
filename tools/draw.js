@@ -23,7 +23,7 @@ function redo(){sel=null;if(!redoS.length)return;undoS.push(JSON.stringify(items
 function changed(){save();renderNotes();redraw();refreshBtns();}
 function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;redraw();}
 function isMark(s){return s.m==='check'||s.m==='cross'||s.m==='num';}
-function markR(s){var a=s.p[0],b=s.p[s.p.length-1];return (s.m==='num'?11+s.w*1.5:Math.max(10+s.w*2.5,Math.hypot(b[0]-a[0],b[1]-a[1])))*(s.k||1);}
+function markR(s){var a=s.p[0],b=s.p[s.p.length-1];return Math.max(s.m==='num'?11+s.w*1.5:10+s.w*2.5,Math.hypot(b[0]-a[0],b[1]-a[1]))*(s.k||1);}
 function bbox(s){var a=s.p[0],b=s.p[s.p.length-1];
  if(isMark(s)){var r=markR(s);return[a[0]-r,a[1]-r,a[0]+r,a[1]+r];}
  var P=(s.m==='pen'||s.m==='hl')?s.p:[a,b],x0=1/0,y0=1/0,x1=-1/0,y1=-1/0;
@@ -89,7 +89,6 @@ cv.addEventListener('pointermove',function(e){
   redraw();return;}
  if(!cur)return;
  if(cur.erasing){erase(e);return;}
- if(cur.m==='num')return;
  cur.p.push(pt(e));redraw();});
 function end(){
  if(act){if(act.moved){undoS.push(act.before);if(undoS.length>100)undoS.shift();redoS=[];changed();}act=null;return;}
