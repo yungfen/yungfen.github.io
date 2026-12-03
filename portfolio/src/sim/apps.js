@@ -66,7 +66,7 @@ export const apps = [
   },
   {
     id: 'make-time',
-    year: '2023 & 2026',
+    year: '2024 & 2026',
     name: 'Make Time',
     icon: '⏳',
     bg: 'linear-gradient(145deg, #9ccfd8, #4f8a8b)',

@@ -76,17 +76,18 @@ function AppList({ onPick, active }) {
 }
 
 // Which project entry describes each phone app, and what Tiffany did on it.
-const WITH_CLAUDE = 'Solo project. I found the need, designed the product, built it in collaboration with Claude, then tested and deployed it.'
+const PRODUCT_OWNER = 'Product owner. I defined the problem, made the design decisions, tested each build and approved releases; AI agents (Claude) wrote the code.'
+const ENGLISH_TOWN = "Product owner and research designer. I found the problem while teaching EFL students in Taiwan and made the design decisions: the town's layout and facilities, its characters, and rules such as NPCs who act as friends rather than teachers. I designed how learning is measured (speaking-fluency metrics, uptake coding after Lyster & Ranta, A/B groups), set the acceptance criteria, reviewed every build by playing it myself, and approved each release. I gathered feedback from 2 students and 2 teachers. AI agents (Claude) wrote the code, built the 3D models and ran the deployments under my direction. I learned Blender and modeled a fitting room myself."
 const ON_MY_OWN = 'Solo project. I designed, built, tested and deployed it myself.'
 const details = {
-  'english-town': { project: 'English Town', role: WITH_CLAUDE },
-  tutoring: { project: "Teacher's Portal", role: WITH_CLAUDE },
+  'english-town': { project: 'English Town', role: ENGLISH_TOWN },
+  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER },
   festivals: { project: 'Learn English Through Western Festivals', role: ON_MY_OWN },
   transport: { project: 'English Learning App', role: ON_MY_OWN },
-  'book-collector': { project: 'Book Collect', role: WITH_CLAUDE },
-  clipway: { project: 'Clipway', role: WITH_CLAUDE },
-  'make-time': { project: 'Make Time', role: 'I wrote the original iOS app myself in SwiftUI in 2023. In 2026 I rebuilt it as a cross-platform app as product owner: I made the design decisions, tested each build and approved releases, and AI agents (Claude) wrote the code.' },
-  bible: { project: 'Daily Bible Quote', role: WITH_CLAUDE }
+  'book-collector': { project: 'Book Collect', role: PRODUCT_OWNER },
+  clipway: { project: 'Clipway', role: PRODUCT_OWNER },
+  'make-time': { project: 'Make Time', role: 'I wrote the original iOS app myself in SwiftUI in 2024. In 2026 I rebuilt it as a cross-platform app as product owner: I made the design decisions, tested each build and approved releases, and AI agents (Claude) wrote the code.' },
+  bible: { project: 'Daily Bible Quote', role: PRODUCT_OWNER }
 }
 const findProject = title => [...allProjects, ...earlierProjects].find(p => p.title === title)
 const questionOf = id => groups.flatMap(g => g.ideas).find(i => i.app === id)?.q

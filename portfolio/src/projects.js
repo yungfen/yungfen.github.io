@@ -13,7 +13,7 @@ export const projects = [
   },
   {
     title: 'Make Time',
-    year: '2023 & 2026',
+    year: '2024 & 2026',
     subtitle: 'Cross-platform time management',
     url: 'https://make-time.netlify.app/',
     image: '/screenshots/make-time.png',
