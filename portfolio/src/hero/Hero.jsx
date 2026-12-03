@@ -79,13 +79,14 @@ function AppList({ onPick, active }) {
 const PRODUCT_OWNER = 'Product owner. I defined the problem, made the design decisions, tested each build and approved releases; AI agents (Claude) wrote the code.'
 const ENGLISH_TOWN = "Product owner and research designer. I found the problem while teaching EFL students in Taiwan and made the design decisions: the town's layout and facilities, its characters, and rules such as NPCs who act as friends rather than teachers. I designed how learning is measured (speaking-fluency metrics, uptake coding after Lyster & Ranta, A/B groups), set the acceptance criteria, reviewed every build by playing it myself, and approved each release. I gathered feedback from 2 students and 2 teachers. AI agents (Claude) wrote the code, built the 3D models and ran the deployments under my direction. I learned Blender and modeled a fitting room myself."
 const ON_MY_OWN = 'Solo project. I designed, built, tested and deployed it myself.'
+const OWN_USE = 'I use it myself day to day.'
 const details = {
   'english-town': { project: 'English Town', role: ENGLISH_TOWN },
-  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER },
+  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER, usedBy: 'One of my tutoring students and one parent, since December 2026.' },
   festivals: { project: 'Learn English Through Western Festivals', role: ON_MY_OWN },
   transport: { project: 'English Learning App', role: ON_MY_OWN },
-  'book-collector': { project: 'Book Collect', role: PRODUCT_OWNER },
-  clipway: { project: 'Clipway', role: PRODUCT_OWNER },
+  'book-collector': { project: 'Book Collect', role: PRODUCT_OWNER, usedBy: OWN_USE },
+  clipway: { project: 'Clipway', role: PRODUCT_OWNER, usedBy: OWN_USE },
   'make-time': { project: 'Make Time', role: 'I wrote the original iOS app myself in SwiftUI in 2024. In 2026 I rebuilt it as a cross-platform app as product owner: I made the design decisions, tested each build and approved releases, and AI agents (Claude) wrote the code.' },
   bible: { project: 'Daily Bible Quote', role: 'Product owner. I defined the idea, made the design decisions, tested each build and approved releases. AI coding tools wrote the code: Windsurf for the first version in 2025, Claude for the 2026 updates.' }
 }
@@ -122,6 +123,12 @@ function AppDetail({ id, onBack }) {
           <>
             <dt>Built with</dt>
             <dd className="tech-row">{project.tech.map(t => <span key={t} className="tech">{t}</span>)}</dd>
+          </>
+        )}
+        {d.usedBy && (
+          <>
+            <dt>Used by</dt>
+            <dd>{d.usedBy}</dd>
           </>
         )}
         {(a.status || project.status) && (
