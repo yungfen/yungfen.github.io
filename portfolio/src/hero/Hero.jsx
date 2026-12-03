@@ -78,9 +78,8 @@ export default function Hero() {
           <em>into products</em>
         </h1>
         <p className="lede">
-          Welcome to my digital portfolio — tools for English teachers and learners,
-          plus apps for the things I love. Web and iOS apps designed, built, and
-          deployed through AI-agent-driven development with Claude Code.
+          I build web and iOS apps for English teachers and learners, and for the
+          things I love, designed and built with AI agents.
         </p>
         <p className="hero-hint">8 apps, each from a real classroom or everyday question. Tap one to use it on the phone.</p>
         <AppList onPick={openApp} active={active} />
