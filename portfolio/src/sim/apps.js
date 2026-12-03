@@ -28,6 +28,8 @@ export const apps = [
     icon: '📝',
     bg: 'linear-gradient(145deg, #f6c177, #e07b53)',
     kind: 'web',
+    url: 'https://teachertiff.pages.dev/',
+    live: true,
     tagline: 'Grade 8 quiz generator + class records'
   },
   {
