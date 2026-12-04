@@ -169,6 +169,7 @@ undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
 redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
 trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
 send:'<path d="M14.5 21.7a.5.5 0 0 0 .9 0L22 2.6a.5.5 0 0 0-.6-.6L2.3 8.6a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z"/><path d="m21.9 2.1-10.9 10.9"/>',
+long:'<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v9"/><path d="m9 13 3 3 3-3"/>',
 camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="3"/>',
 pointer:'<path d="m4 4 7.07 17 2.51-7.39L21 11.07Z"/>',
 close:'<path d="M18 6 6 18M6 6l12 12"/>',
@@ -367,8 +368,10 @@ function doSend(msg){var o={id:Date.now(),url:location.href,title:document.title
  window.__yfDrawOutbox=o;closeMenus();toast('傳送中…');
  var t0=Date.now();(function wait(){if(window.__yfDrawOutbox!==o)return;if(o.taken){toast('✓ 已放進 Claude 對話框，打字後按 Enter 送出');return;}
   if(Date.now()-t0>8000){window.__yfDrawOutbox=null;toast('沒有連到 Claude，請改用📷截圖貼上');return;}setTimeout(wait,300);})();}
-var camB=btn(g4,'camera','截圖並複製 (S)',shot);
-if(VIA_CLAUDE)camB.remove();else sendWrap.remove();
+var camW=document.createElement('div');camW.className='dd';camW.dataset.k='截圖並複製 (S)';g4.appendChild(camW);var camM=document.createElement('div');camM.className='menu';menus.push(camM);
+var camB=btn(camW,'camera','截圖 (S)／長截圖 (L)',function(){if(LS){longShot();return;}var o=camM.classList.contains('open');closeMenus();if(!o)camM.classList.add('open');});delete camB.dataset.k;camB.classList.add('more');
+[['camera','目前畫面 (S)',function(){shot();}],['long','長截圖 (L)',function(){longShot();}]].forEach(function(o){var it=document.createElement('div');it.className='it';HT(it).h=svg(o[0])+'<span>'+o[1]+'</span>';it.onclick=function(ev){ev.stopPropagation();closeMenus();o[2]();};camM.appendChild(it);});camW.appendChild(camM);
+if(VIA_CLAUDE)camW.remove();else sendWrap.remove();
 var pb=btn(g4,'pointer','操作網頁 (D)',toggle);
 dropdown(g4,'主題色',[['A','白色'],['B','深色'],['C','暖白']].map(function(a){var t=THEMES[a[0]];return{v:a[0],label:a[1],icon:'<span style="display:inline-block;width:26px;height:18px;border-radius:9px;'+t.bar.replace(/box-shadow:[^;]*;|backdrop-filter:[^;]*;|-webkit-backdrop-filter:[^;]*;|border-radius:[^;]*;/g,'')+'box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);position:relative"><span style="position:absolute;right:3px;top:3px;width:12px;height:12px;border-radius:50%;background:'+t.on+'"></span></span>'};}),function(){return THEME;},function(v){applyTheme(v);});
 (function(){var m=bar.querySelector('[data-k=主題色] .menu');var tb=m.parentNode.querySelector('.b');tb.classList.remove('wide');HT(tb).h='<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/></svg><span class="cur" style="display:none"></span><span class="tip">更多：主題色、恢復預設</span>';var hd=document.createElement('div');hd.className='hdr';hd.textContent='主題色';m.insertBefore(hd,m.firstChild);var it=document.createElement('div');it.className='it reset';HT(it).h='<span style="width:26px;text-align:center">↺</span><span>恢復預設顏色</span>';
@@ -422,7 +425,7 @@ function setMode(m){if((mode==='hl')!==(m==='hl')){if(m==='hl'){penSw=curSw||(co
  cv.style.cursor=m==='select'?'default':m==='comment'?'pointer':m==='text'?'text':m==='eraser'?'cell':'crosshair';if(!active)toggle();}
 function toggle(){active=!active;cv.style.pointerEvents=active?'auto':'none';pb.classList.toggle('on',!active);
  if(!active){for(var k in tools)tools[k].classList.remove('on');toast('現在可以操作網頁，按 D 或任一工具繼續畫');}else setMode(mode);}
-var tt;function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show');},2200);}
+var tt;function toast(m,ms){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('show');},ms||2200);}
 /* one-click screenshot -> clipboard */
 function shot(){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.ClipboardItem){toast('這個瀏覽器不支援，請用 '+KSHOT);return;}
@@ -437,6 +440,29 @@ function shot(){
  });
  navigator.clipboard.write([new ClipboardItem({'image/png':blobP})]).then(function(){toast('✓ 截圖已複製，到對話框按 '+KV+' 貼上');},function(){host.style.visibility='';toast('沒有截到，可以改用 '+KSHOT);});
 }
+/* long screenshot: mark start, user scrolls to the end, then stitch */
+var LS=null;
+function lsEnd(){if(!LS)return;try{LS.stream.getTracks().forEach(function(t){t.stop();});}catch(e){}LS=null;camB.classList.remove('on');host.style.visibility='';}
+function fixedEdge(atTop){var vh=innerHeight,m=0;[0.1,0.5,0.9].forEach(function(f){var els=document.elementsFromPoint(innerWidth*f,atTop?2:vh-3)||[];els.forEach(function(el){for(var n=el;n&&n.nodeType===1;n=n.parentElement){if(root.contains(n)||n===root)return;var p=getComputedStyle(n).position;if(p==='fixed'||p==='sticky'){var r=n.getBoundingClientRect();if(r.height<vh*0.4&&r.width>innerWidth*0.5){if(atTop&&r.top<=1)m=Math.max(m,r.bottom);if(!atTop&&r.bottom>=vh-1)m=Math.max(m,vh-r.top);}return;}}});});return Math.max(0,Math.round(m));}
+function frameWait(v){return new Promise(function(r){setTimeout(function(){var done=false,f=function(){if(!done){done=true;setTimeout(r,90);}};if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(f);setTimeout(f,350);},260);});}
+function stitch(L,y1){var v=L.v,vh=innerHeight,top=Math.min(L.y0,y1),bottom=Math.max(L.y0,y1)+vh,sc=v.videoWidth/innerWidth,W=v.videoWidth,cut=false;
+ if((bottom-top)*sc>16000){bottom=top+Math.floor(16000/sc);cut=true;}
+ var c=document.createElement('canvas');c.width=W;c.height=Math.round((bottom-top)*sc);var g=c.getContext('2d'),tf=0,bf=0,first=true,n=0,lastY=-1;
+ function go(to){window.scrollTo({left:scrollX,top:to,behavior:'instant'});}
+ function step(y){go(y);return frameWait(v).then(function(){var ay=Math.round(scrollY);if(first){tf=fixedEdge(true);bf=fixedEdge(false);if(tf+bf>vh*0.6){tf=0;bf=0;}}
+   var last=ay+vh>=bottom-1||ay<=lastY||++n>40,sT=first?0:tf,sB=last?vh:vh-bf;
+   g.drawImage(v,0,sT*sc,W,(sB-sT)*sc,0,(ay+sT-top)*sc,W,(sB-sT)*sc);first=false;lastY=ay;
+   if(last){if(ay+vh<bottom-1){var c2=document.createElement('canvas');c2.width=W;c2.height=Math.round((ay+vh-top)*sc);c2.getContext('2d').drawImage(c,0,0);c=c2;}return;}
+   return step(ay+sB-tf);});}
+ return step(top).then(function(){go(y1);lsEnd();return new Promise(function(r){c.toBlob(r,'image/png');});}).then(function(b){L.cut=cut;return b;});}
+function longShot(){closeMenus();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia||!window.ClipboardItem){toast('這個瀏覽器不支援，請用 '+KSHOT);return;}
+ if(!LS){navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser'},audio:false,preferCurrentTab:true,selfBrowserSurface:'include'}).then(function(stream){
+   var v=document.createElement('video');v.muted=true;v.srcObject=stream;LS={stream:stream,v:v,y0:scrollY};camB.classList.add('on');
+   stream.getVideoTracks()[0].addEventListener('ended',function(){if(LS&&!LS.busy)lsEnd();});
+   toast('已記住起點。捲到要截的結尾，再按一次相機或 L',8000);v.play();},function(){toast('沒有取得畫面，長截圖已取消');});return;}
+ if(LS.busy)return;var L=LS;L.busy=true;host.style.visibility='hidden';
+ navigator.clipboard.write([new ClipboardItem({'image/png':stitch(L,scrollY)})]).then(function(){toast(L.cut?'✓ 已複製，但太長了，只截到前面一段':'✓ 長截圖已複製，到對話框按 '+KV+' 貼上',3500);},function(){lsEnd();toast('沒有截到，可以改用 '+KSHOT);});}
 /* drag toolbar */
 var DOCKKEY='yf-draw-dock',dockSide='top',dockPos=0.5,M=12;
 try{var dk=JSON.parse(localStorage.getItem(DOCKKEY)||'null');if(dk&&dk.side){dockSide=dk.side;dockPos=dk.pos;}}catch(e){}
@@ -469,12 +495,13 @@ function key(e){
  else if(k==='n'){e.preventDefault();addSticky();}
  else if(k==='d')toggle();
  else if(k==='s'){VIA_CLAUDE?sb.click():shot();}
+ else if(k==='l'&&!VIA_CLAUDE){longShot();}
  else if(k==='enter'&&VIA_CLAUDE){sb.click();}
  else{var m={p:'pen',h:'hl',r:GROUPS.rect.cur,a:GROUPS.arrow.cur,t:'text',e:'eraser',v:'select',c:VIA_CLAUDE?'comment':0}[k];if(m)setMode(m);else return;}
  e.stopPropagation();
 }
 addEventListener('keydown',key,true);
-function close(){removeEventListener('keydown',key,true);removeEventListener('resize',size);removeEventListener('resize',place);removeEventListener('scroll',redraw,true);root.remove();delete window.__yfDrawNotes;}
+function close(){lsEnd();removeEventListener('keydown',key,true);removeEventListener('resize',size);removeEventListener('resize',place);removeEventListener('scroll',redraw,true);root.remove();delete window.__yfDrawNotes;}
 root.__close=close;
 document.documentElement.appendChild(root);
 var defaultOrder=[].map.call(bar.querySelectorAll('.grp'),function(g){return [].filter.call(g.children,function(c){return c.dataset.k;}).map(function(c){return c.dataset.k;});});
