@@ -93,7 +93,7 @@ export const sideProjects = [
     year: '2026',
     subtitle: 'A teacher\'s workbench for tutoring and class prep',
     icon: '📝',
-    description: ['Tutoring homework: photograph the homework, and AI lists the tasks, plans the session and times each one', 'Study plans: photograph the exam scope, and AI schedules which lesson to review each day', 'Class records and test mistakes are saved under each student, and the next printed test is more likely to draw the words that student got wrong', 'Also: AI-built lesson slides, classroom games students join by PIN, worksheets and tests, and written comments'],
+    description: ['My students would spend an hour on one worksheet without noticing. The portal times each task, so they can see where their evening went and plan the next one', 'Tutoring homework: photograph the homework, and AI lists the tasks and gives each one a time slot', 'Study plans: photograph the exam scope, and AI schedules which lesson to review each day', 'Class records and test mistakes are saved under each student, and the next printed test is more likely to draw the words that student got wrong', 'Also: AI-built lesson slides, classroom games students join by PIN, worksheets and tests, and written comments'],
     tech: ['JavaScript', 'HTML/CSS', 'Python'],
     accent: 'iris',
     platforms: ['Web']

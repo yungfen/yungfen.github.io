@@ -28,7 +28,7 @@ export const apps = [
     icon: '📝',
     bg: 'linear-gradient(145deg, #f6c177, #e07b53)',
     kind: 'web',
-    tagline: 'Tutoring homework, study plans and class prep'
+    tagline: 'Shows students where their homework time goes'
   },
   {
     id: 'transport',
