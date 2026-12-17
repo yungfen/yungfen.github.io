@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import { confirmLeave } from './confirmLeave.js'
 import Hero from './hero/Hero.jsx'
-import { learnerProjects, hobbyProjects, moreProjects, earlierProjects } from './projects.js'
+import { primaryProjects, otherProjects } from './projects.js'
+import { SITE_NAME, CONTACT_EMAIL, CV_URL, GITHUB_URL, LAST_UPDATED } from './site.js'
 
 const SPARKLE_COLORS = ['#e8a09c', '#a98ad6', '#5fb3c1', '#f0b04f']
 
@@ -89,153 +90,83 @@ function MagicCursor() {
   return <canvas ref={canvasRef} className="magic-canvas" aria-hidden="true" />
 }
 
-function Points({ items }) {
-  return (
-    <ul className="card-points">
-      {items.map(item => <li key={item}>{item}</li>)}
-    </ul>
-  )
+function Placeholder({ text }) {
+  // Text in [brackets] is still to be filled in by Tiffany; show it so it is easy to spot.
+  return /^\[.*\]$/.test(text) ? <span className="todo">{text}</span> : text
 }
 
-function ProjectCard({ project }) {
+function PrimaryCard({ project }) {
+  const external = project.url && !project.internal
   return (
-    <a
-      href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={confirmLeave}
-      className={`card accent-${project.accent}${project.featured ? ' featured' : ''}`}
-    >
+    <article className={`card pcard accent-${project.accent}${project.featured ? ' featured' : ''}`}>
       <div className="card-media">
-        <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+        <img src={project.image} alt={project.alt} loading="lazy" />
       </div>
       <div className="card-body">
         <div className="card-top">
-          <span className="card-index">{project.subtitle}{project.year ? ` · ${project.year}` : ''}</span>
-          <span className="card-arrow">↗</span>
+          <span className="card-index">{project.subtitle} · {project.year}</span>
         </div>
-        <h3>{project.title}</h3>
-        <Points items={project.description} />
-        {project.platforms && (
-          <div className="platforms">
-            {project.platforms.map(p => <span key={p}>{p}</span>)}
-          </div>
-        )}
+        <h3>{project.shortTitle ?? project.title}</h3>
+        {project.summary && <p className="pcard-summary">{project.summary}</p>}
+        <dl className="pcard-steps">
+          <dt>Problem</dt>
+          <dd>{project.problem}</dd>
+          <dt>Method</dt>
+          <dd>{project.method}</dd>
+          <dt>Evidence</dt>
+          <dd>{project.evidence}</dd>
+          {project.ethics && (
+            <>
+              <dt>Data &amp; ethics</dt>
+              <dd><Placeholder text={project.ethics} /></dd>
+            </>
+          )}
+        </dl>
+        {project.uiNote && <p className="ui-note">{project.uiNote}</p>}
         <div className="tech-row">
           {project.tech.map(t => <span key={t} className="tech">{t}</span>)}
         </div>
-      </div>
-    </a>
-  )
-}
-
-function Gallery({ title, images }) {
-  const [index, setIndex] = useState(0)
-  const go = step => setIndex(i => (i + step + images.length) % images.length)
-
-  return (
-    <div className="card-media gallery">
-      <img src={images[index]} alt={`${title} screenshot ${index + 1} of ${images.length}`} loading="lazy" />
-      <button type="button" className="gallery-btn prev" onClick={() => go(-1)} aria-label="Previous screenshot">‹</button>
-      <button type="button" className="gallery-btn next" onClick={() => go(1)} aria-label="Next screenshot">›</button>
-      <div className="gallery-dots">
-        {images.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            className={i === index ? 'active' : ''}
-            onClick={() => setIndex(i)}
-            aria-label={`Show screenshot ${i + 1}`}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function SideCard({ project }) {
-  return (
-    <div className={`card static side accent-${project.accent}`}>
-      {project.gallery ? (
-        <Gallery title={project.title} images={project.gallery} />
-      ) : project.image ? (
-        <div className="card-media">
-          <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
-        </div>
-      ) : (
-        <div className="card-media side-media" aria-hidden="true">
-          <span>{project.icon}</span>
-        </div>
-      )}
-      <div className="card-body">
-        <div className="card-top">
-          <span className="card-index">{project.subtitle}{project.year ? ` · ${project.year}` : ''}</span>
-          <span className="card-badge">{project.status ?? 'In progress'}</span>
-        </div>
-        <h3>{project.title}</h3>
-        <Points items={project.description} />
-        {project.features && (
-          <details className="features">
-            <summary>Features</summary>
-            <ul>
-              {project.features.map(f => <li key={f}>{f}</li>)}
-            </ul>
-          </details>
+        {project.url && (
+          <a
+            className="pcard-link"
+            href={project.url}
+            {...(external ? { target: '_blank', rel: 'noopener noreferrer', onClick: confirmLeave } : {})}
+          >
+            {project.internal ? 'Read the case study →' : 'Try it live ↗'}
+          </a>
         )}
-        <div className="platforms">
-          {project.platforms.map(p => <span key={p}>{p}</span>)}
-        </div>
-        <div className="tech-row">
-          {project.tech.map(t => <span key={t} className="tech">{t}</span>)}
-        </div>
       </div>
-    </div>
+    </article>
   )
 }
 
-function ProjectGrid({ items }) {
-  return (
-    <div className="grid">
-      {items.map(project => project.url
-        ? <ProjectCard key={project.title} project={project} />
-        : <SideCard key={project.title} project={project} />
-      )}
-    </div>
-  )
-}
-
-function EarlierCard({ project }) {
-  const inner = (
+function OtherCard({ project }) {
+  const body = (
     <>
       <div className="card-media">
-        <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" />
+        <img src={project.image} alt={project.alt} loading="lazy" />
       </div>
       <div className="card-body">
         <div className="card-top">
-          <span className="card-index">{project.year}</span>
-          {project.url && <span className="card-arrow">↗</span>}
+          <span className="card-index">{project.platform} · {project.year}</span>
+          {project.url ? <span className="card-arrow" aria-hidden="true">↗</span> : project.status && <span className="card-badge">{project.status}</span>}
         </div>
         <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        <div className="tech-row">
-          {project.tech.map(t => <span key={t} className="tech">{t}</span>)}
-        </div>
+        <p>{project.capability}</p>
+        {project.uiNote && <p className="ui-note">{project.uiNote}</p>}
       </div>
     </>
   )
   return project.url ? (
-    <a href={project.url} target="_blank" rel="noopener noreferrer" onClick={confirmLeave} className="card earlier accent-rose">
-      {inner}
-    </a>
+    <a href={project.url} target="_blank" rel="noopener noreferrer" onClick={confirmLeave} className="card small accent-foam">{body}</a>
   ) : (
-    <div className="card earlier static">{inner}</div>
+    <div className="card small static">{body}</div>
   )
 }
 
 // Web3Forms access key (public by design; it only lets this form email Tiffany).
 // Until it is filled in, Send falls back to opening the visitor's mail app.
 const WEB3FORMS_KEY = '6c5357b5-8da8-40a4-bfee-1564faa4afea'
-const CONTACT_EMAIL = 'tiff2021any@gmail.com'
 
 function Contact() {
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
@@ -310,11 +241,12 @@ function App() {
       <nav className="navbar">
         <a className="nav-name" href="#">
           <img className="nav-logo" src="/logo.svg" alt="" width="30" height="30" />
-          Yung-Fen Liu
+          {SITE_NAME}
         </a>
         <div className="nav-links">
           <a href="#projects">Projects</a>
           <a href="#about">About</a>
+          <a href={CV_URL}>CV</a>
           <a href="#contact">Contact</a>
         </div>
       </nav>
@@ -323,43 +255,64 @@ function App() {
 
       <main>
         <section id="projects" className="section">
-          <h2 className="section-title">Featured Projects</h2>
-          <ProjectGrid items={learnerProjects} />
-
-          <h3 className="section-subtitle">Other hobbies: reading and traveling</h3>
-          <ProjectGrid items={hobbyProjects} />
-
-          <h3 className="section-subtitle">More Projects</h3>
-          <ProjectGrid items={moreProjects} />
-
-          <h2 className="section-title earlier-title">Earlier Projects</h2>
+          <h2 className="section-title">Learning Engineering &amp; EdTech Projects</h2>
           <div className="grid">
-            {earlierProjects.map(project => (
-              <EarlierCard key={project.title} project={project} />
-            ))}
+            {primaryProjects.map(project => <PrimaryCard key={project.title} project={project} />)}
+          </div>
+
+          <h2 className="section-title other-title">Other Software Projects</h2>
+          <div className="grid small-grid">
+            {otherProjects.map(project => <OtherCard key={project.title} project={project} />)}
           </div>
         </section>
 
         <section id="about" className="section">
-          <h2 className="section-title">About Me</h2>
+          <h2 className="section-title">About</h2>
           <p className="section-lede">
-            I am a software developer with a passion for creating innovative solutions.
+            My work bridges learning sciences, learning engineering, and human-centered software design.
+            Grounded in EFL teaching and research experience in Taiwan, I translate learning theory into
+            lightweight digital systems, instrument behavioral and discourse indicators, and iterate with
+            real learners to study what actually supports learning.
           </p>
+          <p className="section-lede">
+            I build with AI-assisted development, and I design, test, and iterate with real learners.
+          </p>
+
+          <div className="interests">
+            <h3>Research Interests</h3>
+            <p>
+              I am interested in how low-stakes, game-like speaking practice can lower EFL learners' speaking anxiety.
+              I am especially interested in oral corrective feedback: which feedback types lead learners to
+              repair their own errors (uptake), and how a system can log and code that uptake automatically.
+              Methodologically, I want to bring learning-engineering iteration (instrument, test, revise)
+              into small classroom deployments.
+            </p>
+          </div>
+
+          <div className="background">
+            <h3>Background</h3>
+            <dl>
+              <dt>Education</dt>
+              <dd><span className="todo">[Degree, major and university]</span></dd>
+              <dt>Research Experience</dt>
+              <dd><span className="todo">[Research assistant role; literature review and empirical work]</span></dd>
+              <dt>Teaching Practice</dt>
+              <dd><span className="todo">[EFL teaching experience: level, setting and years]</span></dd>
+            </dl>
+          </div>
+
           <div className="about-grid">
             <div className="about-block">
-              <h3>Skills</h3>
-              <p>HTML, JavaScript, TypeScript</p>
+              <h3>Learning Sciences &amp; Research</h3>
+              <p>Oral corrective feedback and uptake coding (Lyster &amp; Ranta), learning-metric design, A/B test design, systematic literature search and screening, questionnaire design</p>
             </div>
             <div className="about-block">
-              <h3>Learning</h3>
-              <p>Swift, Python</p>
+              <h3>Learning Engineering &amp; Web</h3>
+              <p>JavaScript, TypeScript, React, Three.js, HTML/CSS, Python, Cloudflare Workers, LLM APIs (Claude, Gemini)</p>
             </div>
             <div className="about-block">
-              <h3>Interests</h3>
-              <p>
-                Learning languages (Japanese, Korean, German, Spanish, and French),
-                Traveling, Photography, Sports (Badminton)
-              </p>
+              <h3>Prototyping &amp; iOS</h3>
+              <p>Swift, SwiftUI, SwiftData, MIT App Inventor, Blender</p>
             </div>
           </div>
         </section>
@@ -368,11 +321,15 @@ function App() {
       </main>
 
       <footer>
-        <span>© 2026 Yung-Fen Liu</span>
+        <span>© 2026 {SITE_NAME}</span>
         <span className="dot">·</span>
-        <span>Built with Claude Code</span>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link">{CONTACT_EMAIL}</a>
         <span className="dot">·</span>
-        <a href="https://github.com/yungfen" target="_blank" rel="noopener noreferrer" className="footer-link">GitHub</a>
+        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="footer-link">GitHub</a>
+        <span className="dot">·</span>
+        <a href={CV_URL} className="footer-link">CV (PDF)</a>
+        <span className="dot">·</span>
+        <span>Last updated {LAST_UPDATED}</span>
       </footer>
     </div>
   )

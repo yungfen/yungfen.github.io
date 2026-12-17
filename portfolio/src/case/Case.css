@@ -1,0 +1,24 @@
+.case { max-width: 880px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 2.5rem); }
+.case a { color: var(--iris); }
+.case-nav { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 2.5rem; }
+.case-eyebrow { font-family: 'SF Mono', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+.case-head h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.12; letter-spacing: -0.02em; margin: 0.6rem 0 1rem; }
+.case-problem { font-size: 1.1rem; color: var(--text); max-width: 42rem; margin: 0; }
+.case-facts { display: grid; grid-template-columns: 7rem 1fr; gap: 0.7rem 1.25rem; margin: 2rem 0; padding: 1.4rem 1.6rem; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+.case-facts dt { font-family: 'SF Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); padding-top: 0.2rem; }
+.case-facts dd { margin: 0; }
+.case-note { font-size: 0.9rem; color: var(--text-muted); font-style: italic; }
+.shot { margin: 2.25rem 0; }
+.shot-frame { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(87, 82, 121, 0.08); }
+.shot-frame img { display: block; width: 100%; height: auto; }
+.shot-mark { position: absolute; transform: translate(-50%, -50%); width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--iris); color: #fff; font-weight: 700; font-size: 0.95rem; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.shot figcaption { margin-top: 0.8rem; }
+.shot figcaption strong { font-size: 1.05rem; }
+.shot ol { margin: 0.4rem 0 0; padding-left: 1.3rem; color: var(--text-muted); }
+.shot li { margin: 0.2rem 0; }
+.case-live { display: flex; flex-direction: column; gap: 0.3rem; margin: 3rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.case-live small { font-size: 0.78rem; color: var(--text-muted); }
+.case-foot { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; justify-content: center; padding: 2.5rem 0 1rem; font-size: 0.85rem; color: var(--text-muted); }
+.case-foot a { color: var(--text-muted); }
+.todo { padding: 0 0.3rem; border-radius: 4px; background: #fff3c4; color: #8a5a00; font-style: italic; }
+@media (max-width: 560px) { .case-facts { grid-template-columns: 1fr; gap: 0.1rem; } .case-facts dd { margin-bottom: 0.6rem; } .shot-mark { width: 1.5rem; height: 1.5rem; font-size: 0.8rem; } }

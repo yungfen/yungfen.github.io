@@ -32,14 +32,15 @@ export const apps = [
   },
   {
     id: 'transport',
-    name: '交通工具篇',
+    name: 'English Learning App',
+    label: 'Vehicles',
     icon: '🚌',
     bg: 'linear-gradient(145deg, #5b6ee1, #3f51b5)',
     kind: 'appinventor',
     year: '2024',
     // Paste the MIT App Inventor link (gallery page or .apk download) here.
     downloadUrl: '',
-    tagline: '英語輕鬆學 · MIT App Inventor'
+    tagline: 'Vehicle words with pictures and sound · MIT App Inventor'
   },
   {
     id: 'book-collector',

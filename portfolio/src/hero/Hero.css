@@ -82,10 +82,11 @@
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;
+    grid-template-areas: 'intro' 'apps' 'phone';
   }
 
-  .hero-phone {
-    order: -1;
+  .hero-detail {
+    grid-area: intro;
   }
 
   .hero.intro .hero-text {
@@ -143,3 +144,31 @@
 
 .appdetail-facts .tech-row { flex-wrap: wrap; }
 .appdetail-facts dd { max-width: none; }
+
+/* layout: intro + app list on the left, phone on the right; on phones the phone goes last */
+.hero {
+  grid-template-areas: 'intro phone' 'apps phone';
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+}
+.hero-intro { grid-area: intro; align-self: end; }
+.hero-apps { grid-area: apps; align-self: start; }
+.hero-detail { grid-area: intro / intro / apps / apps; align-self: center; }
+.hero-phone { grid-area: phone; }
+@media (max-width: 860px) {
+  .hero { grid-template-areas: 'intro' 'apps' 'phone'; grid-template-rows: auto; }
+  .hero-detail { grid-area: intro; }
+}
+
+.hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: linear-gradient(120deg, var(--rose), var(--iris)); color: #fff; box-shadow: 0 6px 18px color-mix(in srgb, var(--iris) 30%, transparent); }
+.btn-ghost { border: 1px solid var(--border-hover); background: var(--surface); color: var(--text); }
+.btn-sub { font-weight: 400; font-size: 0.82rem; color: var(--text-muted); }
+@media (max-width: 420px) { .btn { width: 100%; justify-content: center; flex-wrap: wrap; } }
+.appdetail-case { color: var(--iris); font-weight: 600; }
+.hero h1 em { white-space: nowrap; }
+@media (max-width: 560px) { .hero .lede { font-size: 0.98rem; } .hero h1 { font-size: 2.15rem; } }
