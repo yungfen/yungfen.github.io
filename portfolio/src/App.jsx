@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './App.css'
 import { confirmLeave } from './confirmLeave.js'
 import Hero from './hero/Hero.jsx'
-import { learnerProjects, hobbyProjects, moreProjects, earlierProjects } from './projects.js'
+import { learnerProjects, toolProjects, moreProjects, earlierProjects } from './projects.js'
 
 const SPARKLE_COLORS = ['#e8a09c', '#a98ad6', '#5fb3c1', '#f0b04f']
 
@@ -115,7 +115,7 @@ function ProjectCard({ project }) {
           <span className="card-arrow">↗</span>
         </div>
         <h3>{project.title}</h3>
-        <Points items={project.description} />
+        {project.summary ? <p className="card-summary">{project.summary}</p> : <Points items={project.description} />}
         {project.platforms && (
           <div className="platforms">
             {project.platforms.map(p => <span key={p}>{p}</span>)}
@@ -173,6 +173,7 @@ function SideCard({ project }) {
           <span className="card-badge">{project.status ?? 'In progress'}</span>
         </div>
         <h3>{project.title}</h3>
+        {project.summary && <p className="card-summary">{project.summary}</p>}
         <Points items={project.description} />
         {project.features && (
           <details className="features">
@@ -217,6 +218,7 @@ function EarlierCard({ project }) {
         </div>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
+        {project.note && <p className="card-note">{project.note}</p>}
         <div className="tech-row">
           {project.tech.map(t => <span key={t} className="tech">{t}</span>)}
         </div>
@@ -272,7 +274,10 @@ function Contact() {
   return (
     <section id="contact" className="section">
       <h2 className="section-title">Contact Me</h2>
-      <p className="section-lede">If you have any questions or would like to get in touch, feel free to reach out!</p>
+      <p className="section-lede">
+        If you have any questions or would like to get in touch, feel free to reach out at{' '}
+        <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
       <form className="contact-form" onSubmit={handleSubmit}>
         <div className="field">
           <label htmlFor="name">Name</label>
@@ -323,11 +328,11 @@ function App() {
 
       <main>
         <section id="projects" className="section">
-          <h2 className="section-title">Featured Projects</h2>
+          <h2 className="section-title">Selected Work in Education</h2>
           <ProjectGrid items={learnerProjects} />
 
-          <h3 className="section-subtitle">Other hobbies: reading and traveling</h3>
-          <ProjectGrid items={hobbyProjects} />
+          <h3 className="section-subtitle">Selected Personal Tools</h3>
+          <ProjectGrid items={toolProjects} />
 
           <h3 className="section-subtitle">More Projects</h3>
           <ProjectGrid items={moreProjects} />
@@ -342,35 +347,57 @@ function App() {
 
         <section id="about" className="section">
           <h2 className="section-title">About Me</h2>
-          <p className="section-lede">
-            I am a software developer with a passion for creating innovative solutions.
+          <p className="section-lede about-lede">
+            My work sits at the intersection of EFL pedagogy, learning engineering, and
+            human-centered software design. Teaching English in Taiwan showed me where
+            learners get stuck and where teachers lose time—now I build and study
+            lightweight tools to close those gaps.
           </p>
+
+          <h3 className="section-subtitle">Background</h3>
           <div className="about-grid">
             <div className="about-block">
-              <h3>Skills</h3>
-              <p>HTML, JavaScript, TypeScript</p>
+              <h3>Education</h3>
+              <p>[學歷與科系]</p>
             </div>
             <div className="about-block">
-              <h3>Learning</h3>
-              <p>Swift, Python</p>
+              <h3>Teaching</h3>
+              <p>[英語教學經歷]</p>
             </div>
             <div className="about-block">
-              <h3>Interests</h3>
-              <p>
-                Learning languages (Japanese, Korean, German, Spanish, and French),
-                Traveling, Photography, Sports (Badminton)
-              </p>
+              <h3>Research Assistant</h3>
+              <p>[研究助理與文獻回顧經驗]</p>
             </div>
           </div>
+
+          <h3 className="section-subtitle">Skills</h3>
+          <div className="about-grid">
+            <div className="about-block">
+              <h3>Pedagogy &amp; Research</h3>
+              <p>EFL instruction, literature review, classroom-based research design, learning analytics</p>
+            </div>
+            <div className="about-block">
+              <h3>EdTech &amp; Web</h3>
+              <p>HTML, JavaScript, TypeScript, React, Python, AI-assisted tool design</p>
+            </div>
+            <div className="about-block">
+              <h3>iOS &amp; SwiftUI</h3>
+              <p>Swift, SwiftUI, SwiftData, TestFlight releases</p>
+            </div>
+          </div>
+
+          <h3 className="section-subtitle">Interests</h3>
+          <p className="section-lede">
+            Learning languages (Japanese, Korean, German, Spanish, and French),
+            traveling, photography, and badminton.
+          </p>
         </section>
 
         <Contact />
       </main>
 
       <footer>
-        <span>© 2026 Yung-Fen Liu</span>
-        <span className="dot">·</span>
-        <span>Built with Claude Code</span>
+        <span>© 2026 Tiffany Liu (Yung-Fen Liu)</span>
         <span className="dot">·</span>
         <a href="https://github.com/yungfen" target="_blank" rel="noopener noreferrer" className="footer-link">GitHub</a>
       </footer>

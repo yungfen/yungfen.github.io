@@ -603,3 +603,10 @@ footer {
 .hidden-field {
   display: none;
 }
+
+.card-summary { margin: 0.4rem 0 0.8rem; line-height: 1.55; }
+.card-note { margin: 0.2rem 0 0.6rem; font-size: 0.82rem; font-weight: 600; color: var(--gold); }
+.text-link { color: var(--rose); text-decoration: underline; }
+.about-lede { max-width: 44rem; }
+.about-grid + .section-subtitle { margin-top: 1.75rem; }
+.section-subtitle + .about-grid { margin-top: 0; }

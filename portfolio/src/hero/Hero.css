@@ -1,11 +1,17 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas: "text phone" "apps phone";
+  grid-template-rows: auto 1fr;
   align-items: center;
   gap: 1rem;
   padding: clamp(1rem, 3vw, 2rem) 0 clamp(2rem, 4vw, 3rem);
 }
 
+.hero-text { grid-area: text; align-self: end; }
+.hero-apps { grid-area: apps; align-self: start; min-width: 0; transition: opacity 0.9s ease; }
+.hero.intro .hero-apps { opacity: 0; }
+.hero-phone { grid-area: phone; }
 .hero-text {
   transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -82,11 +88,10 @@
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;
+    grid-template-areas: "text" "phone" "apps";
+    grid-template-rows: auto;
   }
-
-  .hero-phone {
-    order: -1;
-  }
+  .hero-text { align-self: start; }
 
   .hero.intro .hero-text {
     transform: none;
@@ -143,3 +148,14 @@
 
 .appdetail-facts .tech-row { flex-wrap: wrap; }
 .appdetail-facts dd { max-width: none; }
+
+/* identity + calls to action */
+.hero .lede { max-width: 36rem; }
+.hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.12; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+.btn { display: inline-block; padding: 0.65rem 1.25rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--rose); transition: background 0.2s ease, color 0.2s ease; }
+.btn-primary { background: var(--rose); color: #fff; }
+.btn-primary:hover { background: #c4706c; }
+.btn-ghost { color: var(--rose); background: transparent; }
+.btn-ghost:hover { background: color-mix(in srgb, var(--rose) 12%, transparent); }
+.hero-email { margin: 0.6rem 0 0; font-size: 0.9rem; color: var(--text-muted); }

@@ -6,6 +6,7 @@ export const projects = [
     subtitle: 'VR English Practice',
     url: 'https://english-town.yungfen.workers.dev/',
     image: '/screenshots/english-town.png',
+    summary: 'Born from observing Taiwanese EFL students hesitate to speak aloud. Combines AI voice companions with structured learning metrics (speaking-fluency indicators, Lyster & Ranta uptake coding, A/B testing), refined with feedback from students and teachers.',
     description: ['Walk around a 3D English-speaking town', 'Talk to AI residents by text or voice', 'Build vocabulary through real conversations'],
     tech: ['React', 'Three.js', 'Claude API', 'ElevenLabs'],
     accent: 'iris',
@@ -45,7 +46,7 @@ export const sideProjects = [
     features: [
       'Collect places from Instagram posts, YouTube videos and screenshots: the app reads the caption, description or image text and finds each shop on Google Maps',
       'Share a post straight into Clipway from Instagram, YouTube or Safari',
-      'Collection organised into Finder-style folders, created automatically by city',
+      'Collection organized into Finder-style folders, created automatically by city',
       'Plan trips day by day on a map, with numbered routes and a daily start and end at your hotel',
       'Opening hours from Google, with a warning when a place is closed on the day you planned it',
       'Share a folder or a trip as an image card (postcard, poster, boarding pass and more)',
@@ -79,7 +80,7 @@ export const sideProjects = [
       'Reading log, reading timer, yearly review & achievements, daily quote, letters to your future self, and Poke Box to pick a forgotten book',
       'Drafts with a rich-text editor; export to PDF, Markdown, image, or formatted text with references',
       'New Books: monthly new releases from Taiwan\'s National Central Library, plus recent award winners',
-      'Inzai AI reading buddy: on-device Apple Intelligence for your own notes, Claude in the cloud for book knowledge, sending only what you allow (cloud answers: fix in progress)',
+      'Inzai AI reading buddy: on-device Apple Intelligence for your own notes, Claude in the cloud for book knowledge, sending only what you allow',
       'Home Screen & Lock Screen widgets with quick note, plus a Lock Screen / Dynamic Island reading timer (new, in TestFlight testing)',
       'Traditional Chinese and English interface'
     ],
@@ -92,8 +93,10 @@ export const sideProjects = [
     title: 'Teacher\'s Portal',
     year: '2026',
     subtitle: 'A teacher\'s workbench for tutoring and class prep',
-    icon: '📝',
-    description: ['Tutoring homework: photograph the homework, and AI lists the tasks, plans the session and times each one', 'Study plans: photograph the exam scope, and AI schedules which lesson to review each day', 'Class records and test mistakes are saved under each student, and the next printed test is more likely to draw the words that student got wrong', 'Also: AI-built lesson slides, classroom games students join by PIN, worksheets and tests, and written comments'],
+    image: '/screenshots/teachers-portal.jpg',
+    summary: 'A classroom and homework workflow hub actively used with tutoring students and parents since December 2026.',
+    status: 'In use',
+    description: ['Tutoring homework: photograph the homework, and AI lists the tasks and plans the session', 'Test generator: worksheets and tests that favor the words each student got wrong'],
     tech: ['JavaScript', 'HTML/CSS', 'Python'],
     accent: 'iris',
     platforms: ['Web']
@@ -104,7 +107,7 @@ export const allProjects = [...projects, ...sideProjects]
 const pick = titles => titles.map(t => allProjects.find(p => p.title === t))
 
 export const learnerProjects = pick(['English Town', 'Teacher\'s Portal'])
-export const hobbyProjects = pick(['Book Collect', 'Clipway'])
+export const toolProjects = pick(['Book Collect', 'Clipway'])
 export const moreProjects = pick(['Make Time', 'Daily Bible Quote'])
 
 export const earlierProjects = [
@@ -118,7 +121,8 @@ export const earlierProjects = [
   {
     title: 'Learn English Through Western Festivals',
     year: '2023',
-    url: 'https://learn-english-western-festival.netlify.app/',
+    // The live site opens on a Chinese student login page, so it is shown as a screenshot only.
+    note: 'Student login required (live site not public)',
     image: '/screenshots/legacy/western-festivals.png',
     description: 'Learn English through Western festival culture.',
     tech: ['HTML5', 'JavaScript', 'Bootstrap', 'UI Design']
@@ -130,11 +134,5 @@ export const earlierProjects = [
     description: 'Mobile English learning app built with MIT App Inventor.',
     tech: ['MIT App Inventor', 'UI Design']
   },
-  {
-    title: 'Guess the Number',
-    year: '2023',
-    image: '/screenshots/legacy/guess-number.png',
-    description: 'A classic number guessing game built in Java.',
-    tech: ['Java', 'UI Design', 'UI Integration']
-  }
+  // 'Guess the Number' (2023, Java) hidden to keep the focus on education and tools.
 ]

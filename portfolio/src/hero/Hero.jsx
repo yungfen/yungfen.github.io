@@ -92,7 +92,7 @@ const PRODUCT_OWNER_TEACHER = 'Product owner. I built it around my own work as a
 const OWN_USE = 'I use it myself day to day.'
 const details = {
   'english-town': { project: 'English Town', role: ENGLISH_TOWN },
-  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER_TEACHER, usedBy: 'The parent of one of my tutoring students uses the homework page, since December 2026.' },
+  tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER_TEACHER, usedBy: 'My tutoring students and their parents, since December 2026.' },
   festivals: { project: 'Learn English Through Western Festivals', role: ON_MY_OWN },
   transport: { project: 'English Learning App', role: ON_MY_OWN },
   'book-collector': { project: 'Book Collect', role: PRODUCT_OWNER, usedBy: OWN_USE },
@@ -177,18 +177,20 @@ export default function Hero() {
           <AppDetail id={detail} onBack={() => setDetail(null)} />
         ) : (
           <>
-            <span className="eyebrow">Yung-Fen (Tiffany) Liu · Digital Portfolio</span>
+            <span className="eyebrow">Yung-Fen (Tiffany) Liu · EFL Educator &amp; EdTech Builder</span>
             <h1>
-              Turn ideas<br />
-              <em>into products</em>
+              Designing AI &amp; EdTech Tools <em>for EFL Learners</em>
             </h1>
             <p className="lede">
-              I build web and iOS apps for English teachers and learners, and for the
-              things I love.
+              I am an EFL educator, research assistant, and EdTech builder in Taiwan.
+              I design web and iOS tools grounded in classroom realities—helping young
+              learners speak with confidence and helping teachers streamline instruction.
             </p>
-            <p className="hero-hint">Tap an app to use it on the phone.</p>
-            <AppList onPick={openApp} active={active} />
-            <a href="#projects" className="hero-link">See all projects ↓</a>
+            <div className="hero-cta">
+              <a className="btn btn-primary" href="/cv.pdf" download>Download CV (PDF)</a>
+              <a className="btn btn-ghost" href="mailto:tiff2021any@gmail.com">Email Me</a>
+            </div>
+            <p className="hero-email">tiff2021any@gmail.com</p>
           </>
         )}
       </div>
@@ -207,6 +209,14 @@ export default function Hero() {
           <button type="button" className="skip-intro" onClick={() => setSkip(true)}>Skip intro ›</button>
         )}
       </div>
+
+      {!detail && (
+        <div className="hero-apps">
+          <p className="hero-hint">Tap an app to use it on the phone.</p>
+          <AppList onPick={openApp} active={active} />
+          <a href="#projects" className="hero-link">See all projects ↓</a>
+        </div>
+      )}
     </header>
   )
 }
