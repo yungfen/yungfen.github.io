@@ -1,7 +1,8 @@
 import { lazy, Suspense, useRef, useState } from 'react'
 import Simulator from '../sim/Simulator.jsx'
 import { appById, iconStyle, iconGlyph } from '../sim/apps.js'
-import { allProjects, earlierProjects } from '../projects.js'
+import { allProjects } from '../projects.js'
+import { CONTACT_EMAIL, CV_URL } from '../site.js'
 import './Hero.css'
 
 const PhoneScene = lazy(() => import('./PhoneScene.jsx'))
@@ -27,7 +28,7 @@ function FlatPhone({ request, onView }) {
 // Every app started as a question; each card names the app and opens it on the phone.
 const groups = [
   {
-    title: 'For English teachers and learners',
+    title: 'Learning engineering & EdTech',
     ideas: [
       { app: 'english-town', q: 'What if we could learn English in a virtual town?' },
       { app: 'tutoring', q: 'What if a photo of the homework became a plan for the evening?' },
@@ -36,7 +37,7 @@ const groups = [
     ]
   },
   {
-    title: 'For the things I love',
+    title: 'Other software projects',
     ideas: [
       { app: 'book-collector', q: 'What if my bookshelf had an AI reading buddy?' },
       { app: 'clipway', q: 'What if saved posts became a trip plan?' },
@@ -93,14 +94,14 @@ const OWN_USE = 'I use it myself day to day.'
 const details = {
   'english-town': { project: 'English Town', role: ENGLISH_TOWN },
   tutoring: { project: "Teacher's Portal", role: PRODUCT_OWNER_TEACHER, usedBy: 'The parent of one of my tutoring students uses the homework page, since December 2026.' },
-  festivals: { project: 'Learn English Through Western Festivals', role: ON_MY_OWN },
+  festivals: { project: 'Learn English Through Western Festivals', role: ON_MY_OWN, caseStudy: '/case/western-festivals/' },
   transport: { project: 'English Learning App', role: ON_MY_OWN },
   'book-collector': { project: 'Book Collect', role: PRODUCT_OWNER, usedBy: OWN_USE },
   clipway: { project: 'Clipway', role: PRODUCT_OWNER, usedBy: OWN_USE },
   'make-time': { project: 'Make Time', role: 'I wrote the original iOS app myself in SwiftUI in 2024. In 2026 I rebuilt it as a cross-platform app as product owner: I made the design decisions, tested each build and approved releases, and AI agents (Claude) wrote the code.' },
   bible: { project: 'Daily Bible Quote', role: 'Product owner. I defined the idea, made the design decisions, tested each build and approved releases. AI coding tools wrote the code: Windsurf for the first version in 2025, Claude for the 2026 updates.' }
 }
-const findProject = title => [...allProjects, ...earlierProjects].find(p => p.title === title)
+const findProject = title => allProjects.find(p => p.title === title)
 const questionOf = id => groups.flatMap(g => g.ideas).find(i => i.app === id)?.q
 
 // One project on its own: what it is, when, and what Tiffany did. The phone runs it alongside.
@@ -133,6 +134,12 @@ function AppDetail({ id, onBack }) {
           <>
             <dt>Built with</dt>
             <dd className="tech-row">{project.tech.map(t => <span key={t} className="tech">{t}</span>)}</dd>
+          </>
+        )}
+        {d.caseStudy && (
+          <>
+            <dt>Case study</dt>
+            <dd><a className="appdetail-case" href={d.caseStudy}>Read the case study →</a></dd>
           </>
         )}
         {d.usedBy && (
@@ -172,26 +179,37 @@ export default function Hero() {
 
   return (
     <header className={`hero ${ready ? 'ready' : 'intro'}`}>
-      <div className="hero-text">
-        {detail ? (
+      {detail ? (
+        <div className="hero-text hero-detail">
           <AppDetail id={detail} onBack={() => setDetail(null)} />
-        ) : (
-          <>
-            <span className="eyebrow">Yung-Fen (Tiffany) Liu · Digital Portfolio</span>
+        </div>
+      ) : (
+        <>
+          <div className="hero-text hero-intro">
+            <span className="eyebrow">Learning Sciences × Software Engineering</span>
             <h1>
-              Turn ideas<br />
-              <em>into products</em>
+              Designing <em>Evidence‑Driven</em><br />
+              Learning Systems
             </h1>
             <p className="lede">
-              I build web and iOS apps for English teachers and learners, and for the
-              things I love.
+              I work at the intersection of learning sciences, empirical research, and software
+              engineering—translating classroom problems into working prototypes, instrumenting
+              learning metrics, and iterating with real learners and teachers.
             </p>
-            <p className="hero-hint">Tap an app to use it on the phone.</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href={CV_URL}>Download CV (PDF)</a>
+              <a className="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>
+                Email Me <span className="btn-sub">{CONTACT_EMAIL}</span>
+              </a>
+            </div>
+          </div>
+          <div className="hero-text hero-apps">
+            <p className="hero-hint">Tap a project to run it on the phone.</p>
             <AppList onPick={openApp} active={active} />
             <a href="#projects" className="hero-link">See all projects ↓</a>
-          </>
-        )}
-      </div>
+          </div>
+        </>
+      )}
 
       <div className="hero-phone" ref={phoneRef}>
         {hasWebGL ? (
